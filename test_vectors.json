@@ -1,9 +1,262 @@
 {
-  "_comment": "Reale DHL-/Deutsche-Post-Benachrichtigungskarten, Personendaten entfernt.",
-  "struktur": "doy(3) + wochentag(1, Mo=0..So=6) + sendungsnr_letzte_11(11) + pruefziffer(1)",
+  "_comment": "Reale DHL-/Deutsche-Post-Benachrichtigungskarten, Personendaten entfernt. Bei Karten Dritter nur die letzten 11 Ziffern der Sendungsnummer (mehr braucht der Algorithmus nicht). Lesbar aufbereitet in DATENPUNKTE.md.",
+  "struktur": "doy(3, Tag des Zustellversuchs) + stelle4(1, feste Kennziffer 5) + sendungsnr_letzte_11(11) + pruefziffer(1)",
   "pruefziffer": "Stellen 1-15 von rechts abwechselnd x1,x3 summieren; (10 - summe%10)%10",
+  "felder": {
+    "zustellversuch": "Datum der Verlaufszeile 'Die Sendung konnte nicht zugestellt werden …' = Datum im Kartensatz 'Eine persönliche Zustellung war am … nicht möglich'",
+    "abholung_ab": "erster Tag, an dem die Sendung abholbereit war bzw. laut Karte sein sollte",
+    "abholung_ab_quelle": "woher abholung_ab stammt (Karte oder Sendungsverlauf)",
+    "karte": "Aufdruck der Karte, soweit ein Foto vorliegt; null = kein Foto dokumentiert",
+    "strichcode": "Typ und Inhalt des Strichcodes auf der Karte, aus dem Foto ausgelesen; null = nicht auslesbar oder kein Foto",
+    "sendungsverlauf": "Zeilen des 'Detaillierten Sendungsverlaufs' auf dhl.de, älteste zuerst; Adressen durch … ersetzt; zeit in Ortszeit",
+    "sendungsverlauf_vollstaendig": "false = spätere Zeilen wurden nicht erfasst"
+  },
   "vektoren": [
-    {"code": "3045817897053451", "sendungsnummer": "00340433881789705345", "zustelltag": "2026-10-31", "wochentag": "Samstag"},
-    {"code": "3045376541158376", "sendungsnummer": "00340434637654115837", "zustelltag": "2026-10-31", "wochentag": "Samstag"}
+    {
+      "id": "K1",
+      "code": "3045817897053451",
+      "sendungsnummer": "00340433881789705345",
+      "zustellversuch": "2026-10-31",
+      "zustellversuch_uhrzeit": "10:06",
+      "wochentag_zustellversuch": "Samstag",
+      "abholung_ab": "2026-10-31",
+      "abholung_ab_quelle": "Karte: 'Ab Sa. 31.10. 19:00 Uhr'; laut Sendungsverlauf schon um 10:14 in der Packstation",
+      "abholort": "Packstation",
+      "lagerfrist": "9 Tage",
+      "region": "Karlsruhe",
+      "quellen": [
+        "Kartenfoto",
+        "DHL-Sendungsverlauf"
+      ],
+      "karte": {
+        "zustellversuch": "Eine persönliche Zustellung war am 31.10. um 10:06 Uhr leider nicht möglich",
+        "abholort": "Packstation 219",
+        "oeffnungszeiten": "Mo-So 00:00-24:00",
+        "lagerfrist": "Abholung innerhalb von 9 Tagen",
+        "abholung_ab": "Ab Sa. 31.10. 19:00 Uhr",
+        "kennung": null,
+        "foto": "docs/beispiel-karte.jpg (anonymisiert, Strichcode entfernt)"
+      },
+      "strichcode": null,
+      "sendungsverlauf_vollstaendig": false,
+      "sendungsverlauf": [
+        {
+          "zeit": "2026-10-30T16:15",
+          "text": "Die Sendung wurde elektronisch angekündigt. Sobald die Sendung von uns bearbeitet wurde, erhalten Sie weitere Informationen."
+        },
+        {
+          "zeit": "2026-10-30T18:04",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Köln"
+        },
+        {
+          "zeit": "2026-10-31T02:19",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-10-31T06:48",
+          "text": "Die Sendung wird für die Verladung ins Zustellfahrzeug vorbereitet."
+        },
+        {
+          "zeit": "2026-10-31T08:32",
+          "text": "Die Sendung wurde in das Zustellfahrzeug geladen. Die Zustellung erfolgt voraussichtlich heute."
+        },
+        {
+          "zeit": "2026-10-31T10:06",
+          "text": "Die Sendung konnte nicht zugestellt werden und wird in eine Packstation gebracht."
+        },
+        {
+          "zeit": "2026-10-31T10:14",
+          "text": "Die Sendung liegt in der Packstation … zur Abholung bereit.",
+          "ort": "Karlsruhe"
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "code": "3045376541158376",
+      "sendungsnummer": "00340434637654115837",
+      "zustellversuch": "2026-10-31",
+      "zustellversuch_uhrzeit": "10:05",
+      "wochentag_zustellversuch": "Samstag",
+      "abholung_ab": "2026-11-02",
+      "abholung_ab_quelle": "Sendungsverlauf: abholbereit Mo 02.11. 09:00 ('voraussichtlich ab dem nächsten Werktag'); Kartenfoto nicht dokumentiert",
+      "abholort": "Filiale",
+      "region": "Karlsruhe",
+      "ausgang": "nicht abgeholt, Rücksendung an den Absender",
+      "quellen": [
+        "Code von der Karte",
+        "DHL-Sendungsverlauf"
+      ],
+      "karte": null,
+      "strichcode": null,
+      "sendungsverlauf_vollstaendig": true,
+      "sendungsverlauf": [
+        {
+          "zeit": "2026-10-30T16:00",
+          "text": "Die Sendung wurde elektronisch angekündigt. Sobald die Sendung von uns bearbeitet wurde, erhalten Sie weitere Informationen."
+        },
+        {
+          "zeit": "2026-10-30T18:36",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Eutingen im Gäu"
+        },
+        {
+          "zeit": "2026-10-31T01:15",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-10-31T06:06",
+          "text": "Die Sendung wird für die Verladung ins Zustellfahrzeug vorbereitet."
+        },
+        {
+          "zeit": "2026-10-31T08:26",
+          "text": "Die Sendung wurde in das Zustellfahrzeug geladen. Die Zustellung erfolgt voraussichtlich heute."
+        },
+        {
+          "zeit": "2026-10-31T10:05",
+          "text": "Die Sendung konnte nicht zugestellt werden und wird in die Filiale … gebracht. Sobald die Sendung in der Filiale abholbereit ist, erhalten Sie auf dieser Seite und ggf. per E-Mail einen Hinweis."
+        },
+        {
+          "zeit": "2026-10-31T15:35",
+          "text": "Die Sendung befindet sich noch auf dem Weg in die Filiale … und ist voraussichtlich ab dem nächsten Werktag abholbereit."
+        },
+        {
+          "zeit": "2026-11-02T09:00",
+          "text": "Die Sendung liegt ab sofort in der Filiale … zur Abholung bereit."
+        },
+        {
+          "zeit": "2026-11-11T14:52",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-11-12T01:56",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Eutingen im Gäu"
+        },
+        {
+          "zeit": "2026-11-12T18:46",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Eutingen im Gäu"
+        },
+        {
+          "zeit": "2026-11-13T01:33",
+          "text": "Die Sendung wird zur Nachverpackung von DHL weitergeleitet."
+        },
+        {
+          "zeit": "2026-11-14T14:43",
+          "text": "Die Sendung wird von DHL nachverpackt."
+        },
+        {
+          "zeit": "2026-11-14T14:44",
+          "text": "Aufgrund einer Beschädigung der Umverpackung wurde die Sendung von DHL neu verpackt und befindet sich jetzt auf dem Weg zum Empfänger."
+        },
+        {
+          "zeit": "2026-11-16T04:54",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-11-16T09:41",
+          "text": "Die Sendung wurde leider fehlgeleitet. Gegebenenfalls verzögert sich dadurch die Zustellung."
+        },
+        {
+          "zeit": "2026-11-17T11:57",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-11-17T23:52",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Eutingen im Gäu"
+        },
+        {
+          "zeit": "2026-11-18T09:51",
+          "text": "Die Sendung wurde in das Zustellfahrzeug geladen. Die Zustellung erfolgt voraussichtlich heute."
+        },
+        {
+          "zeit": "2026-11-18T10:47",
+          "text": "Die Sendung wurde zugestellt."
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "code": "3385191368813766",
+      "sendungsnummer_letzte_11": "19136881376",
+      "zustellversuch": "2026-12-04",
+      "zustellversuch_uhrzeit": "15:01",
+      "wochentag_zustellversuch": "Freitag",
+      "abholung_ab": "2026-12-05",
+      "abholung_ab_quelle": "Karte: 'Ab Sa. 05.12. 14:00 Uhr'; laut Sendungsverlauf abholbereit um 13:33",
+      "abholort": "Filiale",
+      "lagerfrist": "7 Werktage",
+      "region": "Karlsruhe",
+      "ausgang": "abgeholt am 05.12.2026",
+      "quellen": [
+        "Kartenfoto",
+        "DHL-Sendungsverlauf"
+      ],
+      "karte": {
+        "zustellversuch": "Eine persönliche Zustellung war am 04.12. um 15:01 Uhr leider nicht möglich",
+        "abholort": "Postfiliale 504",
+        "oeffnungszeiten": "Mo-Fr 09:00-19:30, Sa 09:00-20:00",
+        "lagerfrist": "Abholung innerhalb von 7 Werktagen",
+        "abholung_ab": "Ab Sa. 05.12. 14:00 Uhr",
+        "sendungsinfo": "DHL Paket",
+        "kennung": "76.15.052.RE",
+        "foto": "nicht im Repo (enthält Empfängerdaten)"
+      },
+      "strichcode": {
+        "typ": "ITF (Interleaved 2 of 5)",
+        "inhalt": "3385191368813766",
+        "gleich_code": true,
+        "ausgelesen_mit": "zxing-cpp aus dem Kartenfoto"
+      },
+      "sendungsverlauf_vollstaendig": true,
+      "sendungsverlauf": [
+        {
+          "zeit": "2026-12-03T11:30",
+          "text": "Die Sendung wurde elektronisch angekündigt. Sobald die Sendung von uns bearbeitet wurde, erhalten Sie weitere Informationen."
+        },
+        {
+          "zeit": "2026-12-03T17:44",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Krefeld"
+        },
+        {
+          "zeit": "2026-12-04T05:40",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-12-04T08:17",
+          "text": "Die Sendung wird für die Verladung ins Zustellfahrzeug vorbereitet."
+        },
+        {
+          "zeit": "2026-12-04T11:16",
+          "text": "Die Sendung wurde in das Zustellfahrzeug geladen. Die Zustellung erfolgt voraussichtlich heute."
+        },
+        {
+          "zeit": "2026-12-04T15:01",
+          "text": "Die Sendung konnte nicht zugestellt werden und wird in die Filiale … gebracht. Sobald die Sendung in der Filiale abholbereit ist, erhalten Sie auf dieser Seite und ggf. per E-Mail einen Hinweis."
+        },
+        {
+          "zeit": "2026-12-04T18:01",
+          "text": "Die Sendung befindet sich noch auf dem Weg in die Filiale … und ist voraussichtlich ab dem nächsten Werktag abholbereit."
+        },
+        {
+          "zeit": "2026-12-05T13:33",
+          "text": "Die Sendung liegt ab sofort in der Filiale … zur Abholung bereit."
+        },
+        {
+          "zeit": "2026-12-05T16:38",
+          "text": "Der Empfänger hat die Sendung in der Filiale abgeholt."
+        }
+      ]
+    }
   ]
 }

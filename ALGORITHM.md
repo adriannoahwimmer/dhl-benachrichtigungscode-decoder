@@ -12,8 +12,8 @@ Dies betrifft **nur** den statischen, aufgedruckten Benachrichtigungscode (16 Zi
 
 | Stellen | Feld | Beschreibung |
 |--------:|------|--------------|
-| 1–3 | `DDD` | Tag des Jahres (`001`–`366`) des Datums auf der Karte (Einlieferung / fehlgeschlagener Zustellversuch) |
-| 4 | `W` | Wochentag desselben Datums, **Montag = 0 … Sonntag = 6** |
+| 1–3 | `DDD` | Tag des Jahres (`001`–`366`) des **Zustellversuchs** — das Datum aus dem Kartensatz „Eine persönliche Zustellung war am … leider nicht möglich". **Nicht** der Tag, ab dem die Sendung abholbereit ist. |
+| 4 | `K` | Feste Kennziffer **`5`** — bei allen bisher bekannten Karten, unabhängig von Wochentag und Abholort. Kein Wochentag (siehe [Belegstatus](#belegstatus)). |
 | 5–15 | `SSSSSSSSSSS` | die **letzten 11 Ziffern** der Sendungsnummer |
 | 16 | `P` | Prüfziffer über die Stellen 1–15 |
 
@@ -36,24 +36,39 @@ function pruefziffer(body15):
         summe += ziffer * gewicht
     return (10 - summe % 10) % 10
 
-function code(sendungsnummer, datum):
-    DDD = tag_des_jahres(datum)            # 3-stellig, führende Nullen
-    W   = wochentag(datum)                 # Montag=0 … Sonntag=6
+function code(sendungsnummer, zustellversuch):
+    DDD = tag_des_jahres(zustellversuch)   # 3-stellig, führende Nullen
+    K   = 5                                # bisher bei allen Karten 5
     S   = sendungsnummer[-11:]             # letzte 11 Ziffern
-    body = DDD + W + S                      # 15 Stellen
+    body = DDD + K + S                      # 15 Stellen
     return body + pruefziffer(body)        # 16 Stellen
 ```
 
 ## Testvektoren
 
-| Benachrichtigungscode | Sendungsnummer | Datum | Wochentag |
-|---|---|---|---|
-| `3045817897053451` | `00340433881789705345` | 2026-10-31 | Samstag (5) |
-| `3045376541158376` | `00340434637654115837` | 2026-10-31 | Samstag (5) |
+| ID | Benachrichtigungscode | Sendungsnummer | Zustellversuch | Erster Abholtag | Abholort |
+|---|---|---|---|---|---|
+| K1 | `3045817897053451` | `00340433881789705345` | Sa, 2026-10-31 | Sa, 2026-10-31 | Packstation |
+| K2 | `3045376541158376` | `00340434637654115837` | Sa, 2026-10-31 | Mo, 2026-11-02 | Filiale |
+| K3 | `3385191368813766` | `…19136881376` | Fr, 2026-12-04 | Sa, 2026-12-05 | Filiale |
 
-Maschinenlesbar in [`test_vectors.json`](test_vectors.json). Referenzimplementierung in [`decode.py`](decode.py).
+Maschinenlesbar in [`test_vectors.json`](test_vectors.json), ausführlich mit Sendungsverlauf in [`DATENPUNKTE.md`](DATENPUNKTE.md). Referenzimplementierung in [`decode.py`](decode.py) (`python decode.py` rechnet alle Vektoren nach).
 
 ## Belegstatus
 
-- **Gut belegt:** Felder 1, 5–15, 16 (über mehrere Karten verifiziert).
-- **Plausibel, noch schwach belegt:** Feld 4 (Wochentag) — bisher nur Karten vom selben Wochentag vorhanden. Codes von anderen Wochentagen würden es bestätigen.
+- **Belegt (3 von 3 Karten):** Felder 5–15 und 16.
+- **Belegt:** Feld 1–3 ist der Tag des **Zustellversuchs**, nicht der erste Abholtag. K2: Versuch Tag 304, abholbereit Tag 306 → Code beginnt mit `304`. K3: Versuch Tag 338, abholbereit Tag 339 → Code beginnt mit `338`.
+- **Weitgehend geklärt:** Feld 4 ist eine feste `5` und kein Wochentag.
+
+### Was über Stelle 4 bekannt ist
+
+| Deutung | K1 (Versuch Sa, Abholung Sa) | K2 (Versuch Sa, Abholung Mo) | K3 (Versuch Fr, Abholung Sa) | Status |
+|---|---|---|---|---|
+| Wochentag des Zustellversuchs (Mo=0) | 5 ✓ | 5 ✓ | 4 ✗ | **widerlegt** durch K3 |
+| Wochentag des ersten Abholtags (Mo=0) | 5 ✓ | 0 ✗ | 5 ✓ | **widerlegt** durch K2 |
+| Uhrzeit, Lagerfrist, Art des Abholorts | – | – | – | widerlegt: die Werte unterscheiden sich, die Ziffer nicht |
+| Feste Kennziffer `5` | 5 ✓ | 5 ✓ | 5 ✓ | passt zu allen Karten |
+
+`python hypothesen.py` rechnet diese und weitere Deutungen nach.
+
+**Was offen bleibt:** Alle drei Karten stammen aus Karlsruhe, aus 2026, und betreffen DHL-Pakete. Ob die `5` wirklich überall gilt oder von Jahr, Region oder Produkt abhängt, zeigt erst eine Karte, die sich in einem dieser Punkte unterscheidet. Bei K2 stammt der erste Abholtag aus dem Sendungsverlauf, nicht vom Kartenaufdruck.

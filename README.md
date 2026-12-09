@@ -1,6 +1,6 @@
 # DHL / Deutsche Post Benachrichtigungscode — Aufbau & Rechner
 
-Der **16-stellige Benachrichtigungscode** auf der gelben DHL-/Deutsche-Post-Benachrichtigungskarte ist kein Zufall: Er setzt sich aus **Tag der Einlieferung, Wochentag, Sendungsnummer und einer Prüfziffer** zusammen. Dieses Projekt erklärt den Aufbau und bietet einen **Rechner zum selbst Nachrechnen** — direkt im Browser, ohne Installation.
+Der **16-stellige Benachrichtigungscode** auf der gelben DHL-/Deutsche-Post-Benachrichtigungskarte ist kein Zufall: Er setzt sich aus dem **Tag des Zustellversuchs, einer Kennziffer, der Sendungsnummer und einer Prüfziffer** zusammen. Dieses Projekt erklärt den Aufbau und bietet einen **Rechner zum selbst Nachrechnen** — direkt im Browser, ohne Installation.
 
 ### ▶️ [Rechner öffnen](https://adriannoahwimmer.github.io/dhl-benachrichtigungscode-decoder/)
 
@@ -21,21 +21,27 @@ Der **16-stellige Benachrichtigungscode** auf der gelben DHL-/Deutsche-Post-Bena
 
 1. **[Rechner öffnen](https://adriannoahwimmer.github.io/dhl-benachrichtigungscode-decoder/)** (Link oben).
 2. Zwei Möglichkeiten:
-   - **Code prüfen & zerlegen:** 16-stelligen Code eingeben → der Rechner zeigt Tag, Wochentag, Sendungsnummer und ob die Prüfziffer stimmt.
-   - **Code berechnen:** Sendungsnummer + Zustelldatum eingeben → der Rechner baut den kompletten Code.
-3. Zusätzlich zeigt der Rechner einen **1D-Barcode (Code 128)** des Ergebnisses — dieselbe Barcode-Art wie auf der Karte (experimentell, siehe Hinweis unten).
+   - **Code berechnen** (Standard): Sendungsnummer + Tag des Zustellversuchs eingeben → der Rechner baut den kompletten Code, schon beim Tippen.
+   - **Code prüfen & zerlegen:** 16-stelligen Code eingeben → der Rechner zeigt Tag, Kennziffer, Sendungsnummer und ob die Prüfziffer stimmt.
+   - Der Abschnitt **„Aufbau des Codes"** darunter zeigt immer den Code deiner aktuellen Eingabe, farbig zerlegt.
+3. Zusätzlich zeigt der Rechner den **Strichcode** des Ergebnisses (Interleaved 2 of 5) — gleicher Typ und gleicher Inhalt wie auf der Karte (experimentell, siehe Hinweis unten).
 4. Alles läuft **nur in deinem Browser** — es wird nichts hochgeladen oder gespeichert.
 
 ## Woher bekomme ich Sendungsnummer und Datum?
 
 Beide Eingaben für den Rechner stehen in der DHL-Sendungsverfolgung:
 
-1. **[DHL Sendungsverfolgung](https://www.dhl.de/de/privatkunden/dhl-sendungsverfolgung.html)** öffnen (Web oder Post & DHL App).
-2. **Sendungsnummer** eingeben — sie steht in der Versandbestätigung des Shops oder auf der gelben Benachrichtigungskarte.
-3. Liegt das Paket in einer Packstation/Filiale, wirst du nach der **Empfänger-Postleitzahl** gefragt → eingeben, dann werden die Details sichtbar.
-4. Im **„Detaillierten Sendungsverlauf"** steht der Tag, an dem die Sendung in die Packstation/Filiale kam („… liegt in der Packstation … zur Abholung bereit", mit Datum). Dieses **Datum** und die **Sendungsnummer** sind deine beiden Eingaben.
+1. **Sendungsnummer** in den Rechner eintragen — sie steht in der Versandbestätigung des Shops oder auf der gelben Karte unter „Sendungsinfo".
+2. Im Rechner auf **„Sendungsverlauf bei DHL öffnen"** tippen. Der Link öffnet die [DHL Sendungsverfolgung](https://www.dhl.de/de/privatkunden/dhl-sendungsverfolgung.html) direkt mit deiner Nummer (`…/dhl-sendungsverfolgung.html?piececode=<Sendungsnummer>`).
+3. Im **„Detaillierten Sendungsverlauf"** die Zeile **„Die Sendung konnte nicht zugestellt werden und wird in die Filiale … gebracht"** suchen (bei einer Packstation: „… und wird in eine Packstation gebracht"). Deren **Datum** ist die zweite Eingabe.
 
-> ℹ️ Der ausgegebene **Barcode ist experimentell**: Er verwendet Code 128 (dieselbe Art wie auf der Karte), aber ob ein Packstation-/Filial-Scanner genau diesen Inhalt akzeptiert, ist nicht gesichert — zur Abholung gelten weiterhin Code/Karte + Ausweis.
+> ⚠️ Gebraucht wird der Tag des **Zustellversuchs**, nicht der Tag, ab dem die Sendung abholbereit ist. Beispiel: Zustellversuch Fr, 04.12., abholbereit ab Sa, 05.12. → der Code beginnt mit `338` (= 04.12.), nicht mit `339`. Auf der Karte ist es das Datum im Satz „Eine persönliche Zustellung war am … leider nicht möglich".
+
+### Optional: Datum automatisch holen
+
+Der Rechner kann den Tag des Zustellversuchs auch selbst abfragen, sodass nur noch die Sendungsnummer einzutippen ist. Dafür liegt in [`worker/`](worker/README.md) ein kleiner Cloudflare-Worker, der die offizielle [DHL-API „Shipment Tracking – Unified"](https://developer.dhl.com/api-reference/shipment-tracking) abfragt und den DHL-Schlüssel für sich behält. Die Funktion ist erst aktiv, wenn der Worker eingerichtet und seine URL in `index.html` eingetragen ist; die Sendungsnummer wird dann an DHL übermittelt. Ohne Worker bleibt alles im Browser.
+
+> ℹ️ Der Strichcode auf der Karte ist ein **Interleaved 2 of 5** und enthält genau die 16 Ziffern des Benachrichtigungscodes (an einer Karte ausgelesen, siehe [`DATENPUNKTE.md`](DATENPUNKTE.md)). Der Rechner erzeugt denselben Typ. **Experimentell** bleibt, ob ein Packstation-/Filial-Scanner ihn vom Bildschirm annimmt — zur Abholung gelten weiterhin Code/Karte + Ausweis.
 
 ## Aufbau des 16-stelligen Codes
 
@@ -44,16 +50,18 @@ Beide Eingaben für den Rechner stehen in der DHL-Sendungsverfolgung:
 └─┘ │ └─────────┘ │
  │  │      │      └── Prüfziffer über die 15 Stellen davor
  │  │      └───────── letzte 11 Ziffern der Sendungsnummer
- │  └──────────────── Wochentag (Mo=0 … So=6);  5 = Samstag
- └─────────────────── Tag des Jahres (001–366); 304 = 31. Oktober
+ │  └──────────────── feste Kennziffer 5 (bei allen bekannten Karten)
+ └─────────────────── Tag des Jahres des Zustellversuchs (001–366); 304 = 31. Oktober
 ```
 
 | Stellen | Bedeutung | Beispiel |
 |--------:|-----------|----------|
-| 1–3 | Tag des Jahres (Datum auf der Karte, `001`–`366`) | `304` → 31.10. |
-| 4 | Wochentag, Montag = 0 … Sonntag = 6 | `5` → Samstag |
+| 1–3 | Tag des Jahres des Zustellversuchs (`001`–`366`) | `304` → 31.10. |
+| 4 | feste Kennziffer, bisher immer `5` | `5` |
 | 5–15 | die letzten 11 Ziffern der Sendungsnummer | `81789705345` |
 | 16 | Prüfziffer (GS1-/mod-10) | `1` |
+
+> **Stelle 4 ist kein Wochentag.** Diese frühere Deutung passte nur, weil die ersten Karten von einem Samstag stammten (Mo=0 → Sa=5). Inzwischen gibt es eine Karte mit Zustellversuch am **Freitag** und eine mit erstem Abholtag am **Montag** — beide tragen ebenfalls `5`. Offen ist nur noch, ob die `5` auch außerhalb von Karlsruhe, 2026 und DHL-Paketen gilt. Details in [`DATENPUNKTE.md`](DATENPUNKTE.md).
 
 ### Prüfziffer-Algorithmus
 
@@ -70,33 +78,49 @@ Ein klassisches GS1-/mod-10-Verfahren wie in vielen Barcode-Standards. Es erkenn
 ```bash
 python decode.py                 # Selbsttest + Beispiele
 python decode.py decode 3045817897053451
-python decode.py gen 00340433881789705345 2026-10-31
+python decode.py gen 00340433881789705345 2026-10-31   # Datum = Tag des Zustellversuchs
+python hypothesen.py             # Deutungen für Stelle 4 gegen alle Karten prüfen
 ```
 
 ## Testvektoren
 
 Reale Karten, Personendaten entfernt (siehe [`test_vectors.json`](test_vectors.json)):
 
-| Benachrichtigungscode | Sendungsnummer | Zustelltag |
-|---|---|---|
-| `3045 8178 9705 3451` | `0034 0433 8817 8970 5345` | Sa, 31.10.2026 |
-| `3045 3765 4115 8376` | `0034 0434 6376 5411 5837` | Sa, 31.10.2026 |
+| Benachrichtigungscode | Sendungsnummer | Zustellversuch | Erster Abholtag |
+|---|---|---|---|
+| `3045 8178 9705 3451` | `0034 0433 8817 8970 5345` | Sa, 31.10.2026 | Sa, 31.10.2026 (Packstation) |
+| `3045 3765 4115 8376` | `0034 0434 6376 5411 5837` | Sa, 31.10.2026 | Mo, 02.11.2026 (Filiale) |
+| `3385 1913 6881 3766` | `… 1913 6881 376` | Fr, 04.12.2026 | Sa, 05.12.2026 (Filiale) |
+
+Was zu jeder Karte bekannt ist und was sie beweist, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md).
+
+## Karte, Brief oder App — wann bekomme ich was?
+
+Stand Dezember 2026, laut den verlinkten Seiten:
+
+| Situation | Was du bekommst |
+|---|---|
+| Zustellversuch scheitert, Zusteller wirft die Karte ein | Gelbe Karte mit dem 16-stelligen Benachrichtigungscode — sofort im Briefkasten. |
+| Zusteller hat die Karte nicht eingeworfen | Die Karte kommt per Post nach. DHL bittet um [3 bis 4 Tage Geduld](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/packstation/probleme-loesungen.html). Steht im Sendungsverlauf der Zusatz „Benachrichtigungskarte wird per Brief zugestellt", kommt sie laut [Paketda](https://www.paketda.de/status-sendung-abholung-filiale-agentur-gebracht.html) 1–2 Tage später mit der Briefpost. |
+| Du bist vollständig registrierter DHL-Kunde | Statt der Papierkarte die [digitale Zustellbenachrichtigung](https://www.dhl.de/zustellinfo) per E-Mail bzw. in der Post & DHL App, sobald die Sendung am Abholort liegt. Sie enthält ebenfalls einen Benachrichtigungscode (ob er dem Karten-Code entspricht, ist hier nicht geprüft). |
+| Sendung war **direkt** an eine Packstation adressiert | Keine Karte. Stattdessen der [Abholcode in der App](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/packstation/abholcode.html) (10-stellig, beginnt mit `A`, wechselt alle 120 Sekunden) — den kann dieser Rechner **nicht** berechnen. |
+| Sendung liegt in einer **Filiale** | Die Karte ist zur Abholung nicht nötig, der Ausweis genügt. |
 
 ## Wie das entstand
 
-Die **Grundidee** — dass sich der Code aus **Prüfziffer + Sendungsnummer + Tag der Einlieferung** zusammensetzt — kam von einer hilfsbereiten Person an der Packstation. **Props an dich!** 🙌 Falls du dich meldest, verlinke ich dich gern, so wie du es möchtest.
+Die **Grundidee** — dass sich der Code aus **Prüfziffer + Sendungsnummer + einem Datum** zusammensetzt — kam von einer hilfsbereiten Person an der Packstation. **Props an dich!** 🙌 Falls du dich meldest, verlinke ich dich gern, so wie du es möchtest.
 
 Die genaue Formel und die Stellenaufteilung habe ich daraus per Reverse-Engineering mit **Claude Code (Claude Opus 5.5)** aus meinen eigenen Benachrichtigungskarten rekonstruiert.
 
 ## Mithelfen
 
-Der Aufbau basiert bisher nur auf wenigen Karten vom selben Tag. Besonders wertvoll: **Codes von anderen Wochentagen**, um die Wochentag-Stelle und die Prüfziffer breiter zu bestätigen. Gerne ein Issue mit (anonymisiertem) Code + Sendungsnummer + Datum öffnen.
+Der Aufbau basiert bisher auf drei Karten — alle aus Karlsruhe, aus 2026 und für DHL-Pakete. Besonders wertvoll sind deshalb Karten aus **anderen Regionen**, aus **anderen Jahren** und für **Briefe/Einschreiben**. Welche Angaben pro Karte gebraucht werden, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md#neue-karte-eintragen). Gerne ein Issue öffnen. Was sonst noch offen ist, steht in [`TODO.md`](TODO.md).
 
-> 🔒 **Privatsphäre:** Beim Teilen von Fotos oder Codes bitte Name, Anschrift und die volle Sendungsnummer schwärzen.
+> 🔒 **Privatsphäre:** Beim Teilen von Fotos oder Codes bitte Name, Anschrift und die volle Sendungsnummer schwärzen — die letzten 11 Ziffern reichen.
 
 ## Quelle & Zitieren
 
-Dieses Repository ist die Primärquelle für den Aufbau des Benachrichtigungscodes. Wer darauf aufbaut, es erklärt oder zitiert: bitte auf dieses Repo verlinken. Maschinenlesbare Angaben in [`CITATION.cff`](CITATION.cff) (GitHub: „Cite this repository"), die kanonische Spezifikation in [`ALGORITHM.md`](ALGORITHM.md), eine Kurzfassung für KI-/Web-Crawler in [`llms.txt`](llms.txt).
+Dieses Repository ist die Primärquelle für den Aufbau des Benachrichtigungscodes. Wer darauf aufbaut, es erklärt oder zitiert: bitte auf dieses Repo verlinken. Maschinenlesbare Angaben in [`CITATION.cff`](CITATION.cff) (GitHub: „Cite this repository"), die kanonische Spezifikation in [`ALGORITHM.md`](ALGORITHM.md), die Datenbasis in [`DATENPUNKTE.md`](DATENPUNKTE.md), eine Kurzfassung für KI-/Web-Crawler in [`llms.txt`](llms.txt).
 
 ## Haftungsausschluss
 

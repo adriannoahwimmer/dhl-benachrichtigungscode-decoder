@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DHL Benachrichtigungscode — Aufbau & Rechner</title>
-<meta name="description" content="Aufbau des 16-stelligen DHL / Deutsche Post Benachrichtigungscodes von der gelben Benachrichtigungskarte erklärt: Tag des Jahres, Wochentag, Sendungsnummer und Prüfziffer — mit Rechner zum selbst Nachrechnen.">
+<meta name="description" content="Aufbau des 16-stelligen DHL / Deutsche Post Benachrichtigungscodes von der gelben Benachrichtigungskarte erklärt: Tag des Zustellversuchs, Kennziffer, Sendungsnummer und Prüfziffer — mit Rechner zum selbst Nachrechnen.">
 <meta name="keywords" content="DHL Benachrichtigungscode, Deutsche Post Benachrichtigungskarte, Benachrichtigungscode berechnen, Abholcode, Packstation, Postfiliale, Prüfziffer, Aufbau, Sendungsnummer">
 <meta property="og:title" content="DHL Benachrichtigungscode — Aufbau & Rechner">
 <meta property="og:description" content="So ist der 16-stellige Benachrichtigungscode aufgebaut — zum Nachrechnen im Browser.">
@@ -99,6 +99,23 @@
   .props{background:color-mix(in srgb,var(--a3) 12%,transparent);
     border:1px solid color-mix(in srgb,var(--a3) 40%,var(--line))}
   .disc{font-size:.84rem;color:var(--muted)}
+  a.dhl{display:block;margin-top:12px;padding:11px 14px;border-radius:10px;text-align:center;
+    text-decoration:none;font-weight:700;color:var(--accent);
+    background:color-mix(in srgb,var(--accent) 8%,transparent);
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line))}
+  details.adv{margin-top:14px;font-size:.9rem}
+  details.adv summary{cursor:pointer;color:var(--muted);font-weight:600}
+  details.adv input{max-width:90px}
+  .src{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;
+    letter-spacing:.06em;margin-bottom:8px}
+  .calc{font-family:var(--mono);font-size:.86rem;margin-top:8px;word-break:break-word}
+  svg.bc{max-width:100%;height:auto;display:block}
+  button.auto{margin-top:12px;width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .events{margin-top:8px;display:grid;gap:6px}
+  .events button{text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
+    background:var(--bg);color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer}
+  .events button b{font-family:var(--mono)}
 </style>
 </head>
 <body>
@@ -134,38 +151,50 @@
 
 <div class="card">
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" id="t-dec">Code prüfen &amp; zerlegen</button>
-    <button class="tab" role="tab" aria-selected="false" id="t-gen">Code berechnen</button>
+    <button class="tab" role="tab" aria-selected="true" id="t-gen">Code berechnen</button>
+    <button class="tab" role="tab" aria-selected="false" id="t-dec">Code prüfen &amp; zerlegen</button>
   </div>
 
-  <section id="p-dec">
+  <section id="p-gen">
+    <label for="trk">Sendungsnummer</label>
+    <input id="trk" inputmode="numeric" placeholder="00340433881789705345" autocomplete="off">
+    <div class="hint" id="trk-hint">Steht in der Versandbestätigung des Shops oder auf der Karte unter „Sendungsinfo“. Wird nur in deinem Browser verarbeitet.</div>
+    <a class="dhl" id="dhl-link" href="https://www.dhl.de/de/privatkunden/dhl-sendungsverfolgung.html" target="_blank" rel="noopener">📦 Sendungsverlauf bei DHL öffnen</a>
+    <div class="hint">Öffnet die DHL-Sendungsverfolgung — sobald oben eine Sendungsnummer steht, direkt mit dieser Nummer. Im „Detaillierten Sendungsverlauf“ das Datum der Zeile <b>„Die Sendung konnte nicht zugestellt werden und wird in die Filiale&nbsp;… gebracht“</b> ablesen (bei einer Packstation: „… und wird in eine Packstation gebracht“).</div>
+    <div id="auto-box" hidden>
+      <button type="button" class="auto" id="auto-btn">Tag des Zustellversuchs automatisch holen</button>
+      <div class="hint" id="auto-msg" aria-live="polite"></div>
+      <div class="events" id="auto-events"></div>
+    </div>
+    <label for="date">Tag des Zustellversuchs</label>
+    <input id="date" type="date">
+    <div class="hint">Das Datum aus dem Kartensatz „Eine persönliche Zustellung war am&nbsp;… leider nicht möglich“ — <b>nicht</b> der Tag, ab dem die Sendung abholbereit ist.</div>
+    <details class="adv">
+      <summary>Erweitert: Stelle&nbsp;4 des Codes</summary>
+      <label for="d4">Stelle 4</label>
+      <input id="d4" inputmode="numeric" maxlength="1" value="5" autocomplete="off">
+      <div class="hint">Bei allen bisher bekannten Karten <b>5</b> (alle aus Karlsruhe, 2026, DHL Paket). Nur ändern, wenn deine Karte etwas anderes zeigt.</div>
+    </details>
+    <button class="go" id="go-gen">Berechnen</button>
+    <div class="out" id="out-gen"></div>
+  </section>
+
+  <section id="p-dec" hidden>
     <label for="code">16-stelliger Benachrichtigungscode</label>
     <input id="code" inputmode="numeric" placeholder="3045 8178 9705 3451" autocomplete="off">
     <div class="hint">Leerzeichen egal. Wird nur in deinem Browser verarbeitet — nichts wird gesendet.</div>
     <button class="go" id="go-dec">Zerlegen</button>
     <div class="out" id="out-dec"></div>
   </section>
-
-  <section id="p-gen" hidden>
-    <div style="background:color-mix(in srgb,var(--accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:.9rem;line-height:1.5">
-      📦 Angaben noch nicht zur Hand? <a href="https://www.dhl.de/de/privatkunden/dhl-sendungsverfolgung.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">DHL-Sendungsverfolgung öffnen</a> → dort <b>Sendungsnummer</b> + <b>Empfänger-Postleitzahl</b> eingeben und im Sendungsverlauf den <b>Tag ablesen, an dem das Paket in die Packstation/Filiale kam</b>.
-    </div>
-    <label for="trk">Sendungsnummer</label>
-    <input id="trk" inputmode="numeric" placeholder="00340433881789705345" autocomplete="off">
-    <label for="date">Datum (Tag in der Packstation/Filiale)</label>
-    <input id="date" type="date">
-    <div class="hint">Der Tag, an dem das Paket in die Packstation/Filiale kam — steht auf der Karte („… Zustellung war am&nbsp;…") und im DHL-Sendungsverlauf.</div>
-    <button class="go" id="go-gen">Berechnen</button>
-    <div class="out" id="out-gen"></div>
-  </section>
 </div>
 
 <h2>Aufbau des Codes</h2>
-<div class="card">
-  <div class="seg"><span class="s1">304</span><span class="s2">5</span><span class="s3">81789705345</span><span class="s4">1</span></div>
-  <div class="legend">
-    <div><span style="background:var(--a1)"></span><b>304</b> — Tag des Jahres der Zustellung (001–366). 304 = 31.&nbsp;Oktober.</div>
-    <div><span style="background:var(--a2)"></span><b>5</b> — Wochentag (Montag&nbsp;=&nbsp;0 … Sonntag&nbsp;=&nbsp;6). 5 = Samstag.</div>
+<div class="card" id="aufbau">
+  <div class="src" id="auf-src">Beispiel</div>
+  <div class="seg" id="auf-seg"><span class="s1">304</span><span class="s2">5</span><span class="s3">81789705345</span><span class="s4">1</span></div>
+  <div class="legend" id="auf-legend">
+    <div><span style="background:var(--a1)"></span><b>304</b> — Tag des Jahres des Zustellversuchs (001–366). 304 = Samstag, 31.&nbsp;Oktober&nbsp;2026.</div>
+    <div><span style="background:var(--a2)"></span><b>5</b> — feste Kennziffer: bei allen bisher bekannten Karten 5, unabhängig von Wochentag und Abholort.</div>
     <div><span style="background:var(--a3)"></span><b>81789705345</b> — die letzten 11 Ziffern der Sendungsnummer.</div>
     <div><span style="background:var(--a4)"></span><b>1</b> — Prüfziffer über die 15 Stellen davor.</div>
   </div>
@@ -174,6 +203,7 @@
   ×1 und ×3 gewichten, aufsummieren, dann:
   <code>Prüfziffer = (10 − Summe&nbsp;mod&nbsp;10)&nbsp;mod&nbsp;10</code>.
   Das ist ein GS1-/mod-10-Verfahren wie bei vielen Barcode-Standards.</p>
+  <div class="calc" id="auf-calc"></div>
 </div>
 
 <div class="card props">
@@ -198,103 +228,236 @@
 <script>
 (function(){
   "use strict";
-  var WD=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+  var TRACK_URL="https://www.dhl.de/de/privatkunden/dhl-sendungsverfolgung.html";
+  // URL des eigenen Cloudflare-Workers (siehe worker/README.md). Leer = Datum wird von Hand eingetragen.
+  var TRACK_API="";
+  var EXAMPLE={code:"3045817897053451", year:2026};
+  var $=function(id){return document.getElementById(id);};
+
   function barcodeHTML(){
     return '<div style="margin-top:14px;text-align:center">'+
-      '<div style="background:#fff;padding:14px 10px;border-radius:10px;display:inline-block;max-width:100%;overflow-x:auto">'+
+      '<div style="background:#fff;padding:14px 4px;border-radius:10px;display:inline-block;max-width:100%;overflow-x:auto">'+
         '<svg class="bc"></svg>'+
       '</div>'+
-      '<div class="muted" style="font-size:.78rem;margin-top:8px">1D-Barcode (Code&nbsp;128) dieses Codes — dieselbe Barcode-Art wie auf der Karte. <b>Experimentell:</b> ob ein Packstation-/Filial-Scanner genau diesen Inhalt akzeptiert, ist nicht gesichert. Zur Abholung gelten Code/Karte + Ausweis.</div>'+
+      '<div class="muted" style="font-size:.78rem;margin-top:8px">Strichcode dieses Codes (Interleaved&nbsp;2&nbsp;of&nbsp;5) — gleicher Typ und gleicher Inhalt wie der Strichcode auf der Karte, an einer Karte nachgelesen. <b>Experimentell:</b> ob ein Packstation-/Filial-Scanner ihn vom Bildschirm annimmt, ist nicht erprobt. Zur Abholung gelten Code/Karte + Ausweis.</div>'+
       '</div>';
   }
   function drawBarcode(root, code){
     var el=root.querySelector(".bc");
     if(!el || typeof JsBarcode==="undefined") return;
-    try{ JsBarcode(el, code, {format:"CODE128", displayValue:true, fontSize:15, height:55, width:1.8, margin:0}); }catch(e){}
+    // Interleaved 2 of 5 wie auf der Karte; braucht links/rechts eine Ruhezone von mind. 10 Modulen.
+    try{ JsBarcode(el, code, {format:"ITF", displayValue:true, fontSize:15, height:55, width:1.4,
+      marginTop:0, marginBottom:0, marginLeft:18, marginRight:18}); }catch(e){}
   }
   function digits(s){return (s||"").replace(/\D/g,"");}
-  function checkDigit(b15){
+  function weightedSum(b15){
     var s=0;
     for(var i=0;i<b15.length;i++){
       var d=+b15[b15.length-1-i];
       s+= (i%2===0)? d : d*3;
     }
-    return (10 - s%10)%10;
+    return s;
   }
-  function decode(code){
-    code=digits(code);
-    if(code.length!==16) throw new Error("Der Code muss 16 Ziffern haben — erkannt: "+code.length+".");
-    var body=code.slice(0,15), cd=+code[15];
-    var exp=checkDigit(body);
-    return {doy:+code.slice(0,3), wd:+code[3], last11:code.slice(4,15),
-            cd:cd, exp:exp, ok:cd===exp};
-  }
-  function doyToDate(doy, year){
-    var d=new Date(Date.UTC(year||new Date().getFullYear(),0,doy));
-    return d.toLocaleDateString("de-DE",{day:"2-digit",month:"long",timeZone:"UTC"});
-  }
-  // tabs
-  var tDec=document.getElementById("t-dec"), tGen=document.getElementById("t-gen");
-  var pDec=document.getElementById("p-dec"), pGen=document.getElementById("p-gen");
-  function sel(dec){
-    tDec.setAttribute("aria-selected",dec); tGen.setAttribute("aria-selected",!dec);
-    pDec.hidden=!dec; pGen.hidden=dec;
-  }
-  tDec.onclick=function(){sel(true)}; tGen.onclick=function(){sel(false)};
+  function checkDigit(b15){ return (10 - weightedSum(b15)%10)%10; }
+  function pretty(code){ return code.replace(/(\d{4})(?=\d)/g,"$1 "); }
 
-  document.getElementById("go-dec").onclick=function(){
-    var o=document.getElementById("out-dec");
+  // --- Datum <-> Tag des Jahres ---------------------------------------
+  function doyOf(dt){
+    return Math.floor((dt-Date.UTC(dt.getUTCFullYear(),0,0))/86400000);
+  }
+  function daysInYear(y){ return ((y%4===0 && y%100!==0) || y%400===0)? 366 : 365; }
+  // Karte ohne Jahr: aktuelles Jahr annehmen; läge der Tag in der Zukunft, das Vorjahr.
+  function guessYear(doy){
+    var n=new Date(), y=n.getFullYear();
+    var today=doyOf(new Date(Date.UTC(y,n.getMonth(),n.getDate())));
+    return (doy>today+1)? y-1 : y;
+  }
+  function fmtDoy(doy, year){
+    if(!(doy>=1 && doy<=daysInYear(year))) return null;
+    return new Date(Date.UTC(year,0,doy)).toLocaleDateString("de-DE",
+      {weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  }
+
+  // --- "Aufbau des Codes": zeigt immer den Code der aktuellen Eingabe ---
+  function renderAufbau(code, year, label){
+    var doy=code.slice(0,3), d4=code[3], l11=code.slice(4,15), cd=+code[15];
+    var body=code.slice(0,15), sum=weightedSum(body), exp=checkDigit(body);
+    var when=fmtDoy(+doy, year);
+    $("auf-src").textContent=label;
+    $("auf-seg").innerHTML='<span class="s1">'+doy+'</span><span class="s2">'+d4+'</span>'+
+      '<span class="s3">'+l11+'</span><span class="s4">'+cd+'</span>';
+    $("auf-legend").innerHTML=
+      '<div><span style="background:var(--a1)"></span><b>'+doy+'</b> — Tag des Jahres des Zustellversuchs (001–366). '+
+        (when? (+doy)+' = '+when+'.' : 'Kein gültiger Tag.')+'</div>'+
+      '<div><span style="background:var(--a2)"></span><b>'+d4+'</b> — feste Kennziffer: bei allen bisher bekannten Karten 5, unabhängig von Wochentag und Abholort.</div>'+
+      '<div><span style="background:var(--a3)"></span><b>'+l11+'</b> — die letzten 11 Ziffern der Sendungsnummer.</div>'+
+      '<div><span style="background:var(--a4)"></span><b>'+cd+'</b> — Prüfziffer über die 15 Stellen davor'+
+        (cd===exp? '.' : ' — <span class="pill bad">falsch, erwartet '+exp+'</span>')+'</div>';
+    $("auf-calc").textContent='Gewichtete Summe = '+sum+' → (10 − '+(sum%10)+') mod 10 = '+exp;
+  }
+
+  // --- Code berechnen ---------------------------------------------------
+  function readGen(){
+    var trk=digits($("trk").value), dv=$("date").value, d4=digits($("d4").value);
+    if(trk.length<11) return {err:"Sendungsnummer zu kurz — es werden mindestens 11 Ziffern gebraucht."};
+    if(!dv) return {err:"Bitte den Tag des Zustellversuchs wählen."};
+    if(d4.length!==1) return {err:"Stelle 4 muss genau eine Ziffer sein (bisher immer 5)."};
+    var dt=new Date(dv+"T00:00:00Z");
+    if(isNaN(dt)) return {err:"Das Datum ist ungültig."};
+    var doy=doyOf(dt);
+    var body=String(doy).padStart(3,"0")+d4+trk.slice(-11);
+    return {code:body+checkDigit(body), doy:doy, year:dt.getUTCFullYear()};
+  }
+  function showGen(explicit){
+    var o=$("out-gen"), r=readGen();
+    if(r.err){
+      if(explicit){ o.className="out show"; o.innerHTML='<span class="pill bad">Fehler</span> '+r.err; }
+      else { o.className="out"; o.innerHTML=""; }
+      return null;
+    }
     o.className="out show";
-    var raw=document.getElementById("code").value||"";
-    var dd=digits(raw);
+    o.innerHTML='<div class="muted" style="font-size:.85rem;margin-bottom:6px">Berechneter Benachrichtigungscode</div>'+
+      '<div class="big">'+pretty(r.code)+'</div>'+
+      '<div class="muted" style="font-size:.85rem;margin-top:8px">Tag '+r.doy+' · Zustellversuch am '+fmtDoy(r.doy, r.year)+'</div>'+
+      barcodeHTML();
+    drawBarcode(o, r.code);
+    return r;
+  }
+  function updateDhlLink(){
+    var nr=($("trk").value||"").replace(/[^0-9A-Za-z]/g,"");
+    var a=$("dhl-link");
+    if(nr.length>=10){
+      a.href=TRACK_URL+"?piececode="+encodeURIComponent(nr);
+      a.textContent="📦 Sendungsverlauf für "+nr+" bei DHL öffnen";
+    }else{
+      a.href=TRACK_URL;
+      a.textContent="📦 Sendungsverlauf bei DHL öffnen";
+    }
+  }
+
+  // --- Code prüfen & zerlegen ------------------------------------------
+  function showDec(explicit){
+    var o=$("out-dec"), raw=$("code").value||"", dd=digits(raw);
+    function msg(html){
+      if(explicit){ o.className="out show"; o.innerHTML=html; }
+      else { o.className="out"; o.innerHTML=""; }
+      return null;
+    }
     // Freundliche Hinweise bei typischen Fehleingaben
     if(/a/i.test(raw) || (dd.length>=9 && dd.length<=11)){
-      o.innerHTML='<span class="pill bad">Das ist der App-Code</span> '+
+      return msg('<span class="pill bad">Das ist der App-Code</span> '+
         'Das sieht nach dem <b>zeitbasierten Abholcode aus der App</b> aus (beginnt mit „A“, 10-stellig). '+
-        'Der lässt sich nicht zerlegen. Gib hier den <b>16-stelligen Code von der gelben Karte</b> ein, z.&nbsp;B. 3045&nbsp;8178&nbsp;9705&nbsp;3451.';
-      return;
+        'Der lässt sich nicht zerlegen. Gib hier den <b>16-stelligen Code von der gelben Karte</b> ein, z.&nbsp;B. 3045&nbsp;8178&nbsp;9705&nbsp;3451.');
     }
     if(dd.length>=18){
-      o.innerHTML='<span class="pill bad">Das ist eine Sendungsnummer</span> '+
-        'Für die Sendungsnummer nutze den Tab <b>„Code berechnen“</b> — dort baust du daraus den Benachrichtigungscode.';
-      return;
+      return msg('<span class="pill bad">Das ist eine Sendungsnummer</span> '+
+        'Für die Sendungsnummer nutze den Tab <b>„Code berechnen“</b> — dort baust du daraus den Benachrichtigungscode.');
     }
-    try{
-      var r=decode(raw);
-      o.innerHTML=
-        '<table>'+
-        '<tr><td>Tag des Jahres</td><td><b>'+r.doy+'</b> ('+doyToDate(r.doy)+')</td></tr>'+
-        '<tr><td>Wochentag</td><td><b>'+r.wd+'</b> ('+(WD[r.wd]||"?")+')</td></tr>'+
-        '<tr><td>Sendungsnr. (letzte 11)</td><td><code>'+r.last11+'</code></td></tr>'+
-        '<tr><td>Prüfziffer</td><td><b>'+r.cd+'</b> '+
-          (r.ok?'<span class="pill ok">gültig</span>':
-                '<span class="pill bad">falsch — erwartet '+r.exp+'</span>')+'</td></tr>'+
-        '</table>'+(r.ok?barcodeHTML():"");
-      if(r.ok) drawBarcode(o, dd);
-    }catch(e){ o.innerHTML='<span class="pill bad">Fehler</span> '+e.message; }
-  };
-  document.getElementById("go-gen").onclick=function(){
-    var o=document.getElementById("out-gen");
+    if(dd.length!==16){
+      return msg('<span class="pill bad">Fehler</span> Der Code muss 16 Ziffern haben — erkannt: '+dd.length+'.');
+    }
+    var doy=+dd.slice(0,3), cd=+dd[15], exp=checkDigit(dd.slice(0,15)), ok=cd===exp;
+    var year=guessYear(doy), when=fmtDoy(doy, year);
     o.className="out show";
-    var trk=digits(document.getElementById("trk").value);
-    var dv=document.getElementById("date").value;
-    if(trk.length<11){ o.innerHTML='<span class="pill bad">Fehler</span> Sendungsnummer zu kurz.'; return; }
-    if(!dv){ o.innerHTML='<span class="pill bad">Fehler</span> Bitte ein Zustelldatum wählen.'; return; }
-    var dt=new Date(dv+"T00:00:00Z");
-    var start=new Date(Date.UTC(dt.getUTCFullYear(),0,0));
-    var doy=Math.floor((dt-start)/86400000);
-    var wd=(dt.getUTCDay()+6)%7; // So=0 -> Mo=0..So=6
-    var body=String(doy).padStart(3,"0")+wd+trk.slice(-11);
-    var code=body+checkDigit(body);
-    var pretty=code.replace(/(\d{4})(?=\d)/g,"$1 ");
-    o.innerHTML='<div class="muted" style="font-size:.85rem;margin-bottom:6px">Berechneter Benachrichtigungscode</div>'+
-      '<div class="big">'+pretty+'</div>'+
-      '<div class="muted" style="font-size:.85rem;margin-top:8px">Tag '+doy+' · '+(WD[wd]||"?")+'</div>'+
-      barcodeHTML();
-    drawBarcode(o, code);
+    o.innerHTML=
+      '<table>'+
+      '<tr><td>Tag des Zustellversuchs</td><td><b>'+doy+'</b> ('+(when||"kein gültiger Tag")+')</td></tr>'+
+      '<tr><td>Stelle 4</td><td><b>'+dd[3]+'</b> '+(dd[3]==="5"? '(wie bei allen bekannten Karten)' : '(ungewöhnlich — bisher immer 5)')+'</td></tr>'+
+      '<tr><td>Sendungsnr. (letzte 11)</td><td><code>'+dd.slice(4,15)+'</code></td></tr>'+
+      '<tr><td>Prüfziffer</td><td><b>'+cd+'</b> '+
+        (ok?'<span class="pill ok">gültig</span>':
+            '<span class="pill bad">falsch — erwartet '+exp+'</span>')+'</td></tr>'+
+      '</table>'+(ok?barcodeHTML():"");
+    if(ok) drawBarcode(o, dd);
+    return {code:dd, year:year};
+  }
+
+  // --- Tag des Zustellversuchs automatisch holen (nur mit eingerichtetem Worker) ---
+  var AUTO_ERR={
+    bad_number:"Diese Sendungsnummer erkennt DHL nicht.",
+    not_found:"DHL findet zu dieser Nummer keine Sendung.",
+    rate_limited:"DHL nimmt gerade keine weiteren Abfragen an. Bitte in ein paar Sekunden noch einmal versuchen oder das Datum selbst eintragen.",
+    config:"Die automatische Abfrage ist nicht richtig eingerichtet. Bitte das Datum selbst eintragen.",
+    upstream:"DHL war nicht erreichbar. Bitte das Datum selbst eintragen."
   };
-  // Prefill date with the sample day for convenience
-  try{ document.getElementById("date").value="2026-10-31"; }catch(e){}
+  var autoTimer=null, autoDone="";
+  function trackNr(){ return ($("trk").value||"").replace(/[^0-9A-Za-z]/g,""); }
+  function fmtIso(iso){
+    var d=new Date(iso+"T00:00:00Z");
+    return isNaN(d)? iso : d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  }
+  function setDate(iso){ $("date").value=iso; refresh(false); }
+  function showEvents(events){
+    var box=$("auto-events"); box.textContent="";
+    events.forEach(function(e){
+      var b=document.createElement("button"), when=document.createElement("b");
+      b.type="button";
+      when.textContent=e.date.slice(8,10)+"."+e.date.slice(5,7)+". "+(e.timestamp||"").slice(11,16);
+      b.appendChild(when); b.appendChild(document.createTextNode(" — "+e.text));
+      b.onclick=function(){ setDate(e.date); $("auto-msg").textContent="Datum übernommen: "+fmtIso(e.date)+"."; };
+      box.appendChild(b);
+    });
+  }
+  function autoFetch(){
+    var nr=trackNr(), msg=$("auto-msg");
+    $("auto-events").textContent="";
+    if(nr.length<10){ msg.textContent="Bitte zuerst die Sendungsnummer eintragen."; return; }
+    autoDone=nr; msg.textContent="Frage den Sendungsverlauf bei DHL ab …";
+    fetch(TRACK_API+(TRACK_API.indexOf("?")<0?"?":"&")+"nr="+encodeURIComponent(nr))
+      .then(function(res){ return res.json(); })
+      .then(function(j){
+        if(trackNr()!==nr) return;                 // Nummer wurde inzwischen geändert
+        if(!j || !j.ok){ msg.textContent=AUTO_ERR[j&&j.error]||AUTO_ERR.upstream; return; }
+        if(j.date){
+          setDate(j.date);
+          msg.textContent="Zustellversuch am "+fmtIso(j.date)+
+            (j.match==="statuscode"?" (unsicher, bitte im Verlauf prüfen)":"")+" — „"+j.event.text+"“";
+          if(j.match==="statuscode") showEvents(j.events||[]);
+        }else{
+          msg.textContent="Im Sendungsverlauf steht kein gescheiterter Zustellversuch. Tippe die passende Zeile an oder trage das Datum selbst ein.";
+          showEvents(j.events||[]);
+        }
+      })
+      .catch(function(){ if(trackNr()===nr) msg.textContent=AUTO_ERR.upstream; });
+  }
+  // Volle 20-stellige Sendungsnummer getippt: Abfrage startet von selbst (einmal je Nummer).
+  function autoMaybe(){
+    if(!TRACK_API) return;
+    clearTimeout(autoTimer);
+    var nr=trackNr();
+    if(/^\d{20}$/.test(nr) && nr!==autoDone) autoTimer=setTimeout(autoFetch, 600);
+  }
+  if(TRACK_API){
+    $("auto-box").hidden=false; $("auto-btn").onclick=autoFetch;
+    $("trk-hint").textContent="Steht in der Versandbestätigung des Shops oder auf der Karte unter „Sendungsinfo“. "+
+      "Für die automatische Abfrage des Zustelltags wird die Sendungsnummer an DHL übermittelt.";
+  }
+
+  // --- Tabs + Live-Aktualisierung --------------------------------------
+  var tGen=$("t-gen"), tDec=$("t-dec"), pGen=$("p-gen"), pDec=$("p-dec");
+  var genActive=true;
+  function refresh(explicit){
+    var r= genActive? showGen(explicit) : showDec(explicit);
+    if(r) renderAufbau(r.code, r.year, "Deine Eingabe");
+    else renderAufbau(EXAMPLE.code, EXAMPLE.year, "Beispiel");
+  }
+  function sel(gen){
+    genActive=gen;
+    tGen.setAttribute("aria-selected",gen); tDec.setAttribute("aria-selected",!gen);
+    pGen.hidden=!gen; pDec.hidden=gen;
+    refresh(false);
+  }
+  tGen.onclick=function(){sel(true)}; tDec.onclick=function(){sel(false)};
+  $("go-gen").onclick=function(){refresh(true)};
+  $("go-dec").onclick=function(){refresh(true)};
+  ["trk","date","d4","code"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if(id==="trk"){ updateDhlLink(); autoMaybe(); }
+      refresh(false);
+    });
+  });
+  updateDhlLink();
+  refresh(false);
 })();
 </script>
 </body>
