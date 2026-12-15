@@ -10,7 +10,7 @@
     "strichcode": "Typ und Inhalt des Strichcodes auf der Karte, aus dem Foto ausgelesen; null = nicht auslesbar oder kein Foto",
     "sendungsverlauf": "Zeilen des 'Detaillierten Sendungsverlaufs' auf dhl.de, älteste zuerst; Adressen durch … ersetzt; zeit in Ortszeit",
     "sendungsverlauf_vollstaendig": "false = spätere Zeilen wurden nicht erfasst",
-    "benachrichtigung": "Form der Benachrichtigung: 'Karte' (gelbe Karte, vom Zusteller eingeworfen) oder 'Brief' (A4-Anschreiben, 1-2 Werktage später per Post)",
+    "benachrichtigung": "Form der Benachrichtigung: 'Karte' (gelbe Karte, vom Zusteller eingeworfen) oder 'Brief' (A4-Anschreiben, 1-2 Werktage später per Post) oder 'keine' (Code selbst berechnet)",
     "zustellversuch_uhrzeit": "Uhrzeit der Verlaufszeile 'konnte nicht zugestellt werden'; weicht der Aufdruck ab, steht er unter karte.zustellversuch"
   },
   "vektoren": [
@@ -430,6 +430,58 @@
         {
           "zeit": "2026-12-10T16:30",
           "text": "Der Empfänger hat die Sendung in der Filiale abgeholt."
+        }
+      ]
+    },
+    {
+      "id": "K6",
+      "code": "3495529620439674",
+      "sendungsnummer": "152962043967",
+      "zustellversuch": "2026-12-15",
+      "zustellversuch_uhrzeit": "10:03",
+      "wochentag_zustellversuch": "Dienstag",
+      "abholung_ab": "2026-12-15",
+      "abholung_ab_quelle": "Sendungsverlauf: um 11:16 in der Packstation abholbereit",
+      "abholort": "Packstation",
+      "region": "Karlsruhe",
+      "benachrichtigung": "keine",
+      "code_quelle": "Nicht von einer Karte: mit dem Algorithmus berechnet und an der Packstation als Strichcode vom Handybildschirm gescannt. Die Packstation hat geöffnet. Auf dem Bildschirm waren zwei Kandidaten sichtbar (3495529620439674 und 3491529620439676); vermutlich wurde der erste gelesen, sicher ist das nicht.",
+      "hinweis_dhl": "dhl.de: 'Zur Abholung dieser Sendung benötigen Sie die Post & DHL App.'",
+      "ausgang": "abgeholt am 15.12.2026 per Strichcode vom Handybildschirm",
+      "quellen": [
+        "DHL-Sendungsverlauf",
+        "Abholversuch an der Packstation"
+      ],
+      "karte": null,
+      "strichcode": null,
+      "sendungsverlauf_vollstaendig": true,
+      "sendungsverlauf": [
+        {
+          "zeit": "2026-12-14T16:00",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Nohra"
+        },
+        {
+          "zeit": "2026-12-14T19:07",
+          "text": "Die Sendung wurde elektronisch angekündigt. Sobald die Sendung von uns bearbeitet wurde, erhalten Sie weitere Informationen."
+        },
+        {
+          "zeit": "2026-12-15T05:22",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-12-15T08:59",
+          "text": "Die Sendung wurde in das Zustellfahrzeug geladen. Die Zustellung erfolgt voraussichtlich heute."
+        },
+        {
+          "zeit": "2026-12-15T10:03",
+          "text": "Die Sendung konnte nicht zugestellt werden und wird in eine Packstation gebracht."
+        },
+        {
+          "zeit": "2026-12-15T11:16",
+          "text": "Die Sendung liegt in der Packstation … zur Abholung bereit.",
+          "ort": "Karlsruhe"
         }
       ]
     }

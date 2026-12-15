@@ -24,7 +24,7 @@ Der **16-stellige Benachrichtigungscode** auf der gelben DHL-/Deutsche-Post-Bena
    - **Code berechnen** (Standard): Sendungsnummer + Tag des Zustellversuchs eingeben → der Rechner baut den kompletten Code, schon beim Tippen.
    - **Code prüfen & zerlegen:** 16-stelligen Code eingeben → der Rechner zeigt Tag, Kennziffer, Sendungsnummer und ob die Prüfziffer stimmt.
    - Der Abschnitt **„Aufbau des Codes"** darunter zeigt immer den Code deiner aktuellen Eingabe, farbig zerlegt.
-3. Zusätzlich zeigt der Rechner den **Strichcode** des Ergebnisses (Interleaved 2 of 5) — gleicher Typ und gleicher Inhalt wie auf der Karte (experimentell, siehe Hinweis unten).
+3. Zusätzlich zeigt der Rechner den **Strichcode** des Ergebnisses (Interleaved 2 of 5) — gleicher Typ und gleicher Inhalt wie auf der Karte (an einer Packstation einmal erfolgreich gescannt, siehe Hinweis unten).
 4. Alles läuft **nur in deinem Browser** — es wird nichts hochgeladen oder gespeichert.
 
 ## Woher bekomme ich Sendungsnummer und Datum?
@@ -41,7 +41,7 @@ Beide Eingaben für den Rechner stehen in der DHL-Sendungsverfolgung:
 
 Der Rechner kann den Tag des Zustellversuchs auch selbst abfragen, sodass nur noch die Sendungsnummer einzutippen ist. Dafür liegt in [`worker/`](worker/README.md) ein kleiner Cloudflare-Worker, der die offizielle [DHL-API „Shipment Tracking – Unified"](https://developer.dhl.com/api-reference/shipment-tracking) abfragt und den DHL-Schlüssel für sich behält. Die Funktion ist erst aktiv, wenn der Worker eingerichtet und seine URL in `index.html` eingetragen ist; die Sendungsnummer wird dann an DHL übermittelt. Ohne Worker bleibt alles im Browser.
 
-> ℹ️ Der Strichcode auf der Karte ist ein **Interleaved 2 of 5** und enthält genau die 16 Ziffern des Benachrichtigungscodes (an einer Karte und zwei Briefen ausgelesen, siehe [`DATENPUNKTE.md`](DATENPUNKTE.md)). Der Rechner erzeugt denselben Typ. **Experimentell** bleibt, ob ein Packstation-/Filial-Scanner ihn vom Bildschirm annimmt — zur Abholung gelten weiterhin Code/Karte + Ausweis.
+> ℹ️ Der Strichcode auf der Karte ist ein **Interleaved 2 of 5** und enthält genau die 16 Ziffern des Benachrichtigungscodes (an einer Karte und zwei Briefen ausgelesen, siehe [`DATENPUNKTE.md`](DATENPUNKTE.md)). Der Rechner erzeugt denselben Typ. Eine Packstation hat ihn am 15.12.2026 **vom Handybildschirm angenommen** (K6) — allerdings erst in großer, scharfer Darstellung; die frühere kleine Version im Rechner wurde nicht gelesen. Das ist ein einzelner Versuch, kein Beleg für alle Geräte.
 
 ## Aufbau des 16-stelligen Codes
 
@@ -93,6 +93,7 @@ Reale Karten, Personendaten entfernt (siehe [`test_vectors.json`](test_vectors.j
 | `3385 1913 6881 3766` | `… 1913 6881 376` | Fr, 04.12.2026 | Sa, 05.12.2026 (Filiale) |
 | `3245 3765 4140 8220` | `0034 0434 6376 5414 0822` | Fr, 20.11.2026 | Sa, 21.11.2026 (Filiale, Brief) |
 | `3415 3765 4156 3117` | `0034 0434 6376 5415 6311` | Mo, 07.12.2026 | Di, 08.12.2026 (Filiale, Brief) |
+| `3495 5296 2043 9674` | `1529 6204 3967` | Di, 15.12.2026 | Di, 15.12.2026 (Packstation, Code berechnet und angenommen) |
 
 Was zu jeder Karte bekannt ist und was sie beweist, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md).
 

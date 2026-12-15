@@ -4,7 +4,7 @@ Jede Benachrichtigungskarte ist ein Datenpunkt. Diese Datei hält fest, was zu j
 
 Die vollständigen Rohdaten stehen maschinenlesbar in [`test_vectors.json`](test_vectors.json): pro Karte der Code, der Kartenaufdruck, der Strichcode und **jede Zeile des Sendungsverlaufs** mit Zeitpunkt. Hier steht die lesbare Auswertung; die Tabellen unten zeigen nur die entscheidenden Verlaufszeilen.
 
-Stand: 15.12.2026 — fünf Benachrichtigungen (drei eingeworfene Karten, zwei per Post nachgeschickte Briefe), alle aus Karlsruhe, alle DHL Paket, alle aus 2026.
+Stand: 15.12.2026 — fünf Benachrichtigungen (drei eingeworfene Karten, zwei per Post nachgeschickte Briefe) und eine Abholung mit selbst berechnetem Code (K6), alle aus Karlsruhe, alle DHL Paket, alle aus 2026.
 
 ## Überblick
 
@@ -15,6 +15,7 @@ Stand: 15.12.2026 — fünf Benachrichtigungen (drei eingeworfene Karten, zwei p
 | K3 | `3385 1913 6881 3766` | Fr 04.12.2026, 15:01 | Sa 05.12.2026 | Filiale | 7 Werktage | 5 |
 | K4 | `3245 3765 4140 8220` | Fr 20.11.2026, 14:45 | Sa 21.11.2026 (Brief) | Filiale, Brief | 7 Werktage | 5 |
 | K5 | `3415 3765 4156 3117` | Mo 07.12.2026, 10:37 | Di 08.12.2026 (Brief) | Filiale, Brief | 7 Werktage | 5 |
+| K6 | `3495 5296 2043 9674` (berechnet) | Di 15.12.2026, 10:03 | Di 15.12.2026 | Packstation, ohne Karte | – | 5 (vermutlich) |
 
 Die fünf Benachrichtigungen unterscheiden sich im Wochentag des Zustellversuchs (Sa, Sa, Fr, Fr, Mo), im Wochentag des ersten Abholtags (Sa, Mo, Sa, Sa, Di), im Abholort, in der Lagerfrist, in der Uhrzeit und in der Form (Karte oder Brief). Stelle 4 ist trotzdem immer `5`.
 
@@ -117,6 +118,22 @@ Die fünf Benachrichtigungen unterscheiden sich im Wochentag des Zustellversuchs
 
 - **Strichcode:** ITF, Inhalt `3415376541563117` — exakt der aufgedruckte Code.
 - **Beobachtung:** Erste Benachrichtigung mit Zustellversuch an einem **Montag** und erstem Abholtag an einem **Dienstag** — Stelle 4 ist trotzdem `5`. Wieder liegt die Uhrzeit im Brief (10:38) eine Minute nach der Verlaufszeile (10:37).
+
+## K6 — Dienstag, Packstation, ohne Karte, Code selbst berechnet
+
+- **Code:** `3495 5296 2043 9674` (berechnet), Sendungsnummer `152962043967` — die erste **12-stellige** Nummer (Absender MMS E-Commerce)
+- **Form:** Keine Karte, kein Brief. dhl.de meldet: „Zur Abholung dieser Sendung benötigen Sie die Post & DHL App."
+- **Sendungsverlauf (dhl.de):**
+
+  | Zeitpunkt | Eintrag |
+  |---|---|
+  | Di 15.12., 08:59 | In das Zustellfahrzeug geladen |
+  | Di 15.12., 10:03 | „Die Sendung konnte nicht zugestellt werden und wird in eine Packstation gebracht." |
+  | Di 15.12., 11:16 | Liegt in der Packstation zur Abholung bereit |
+
+- **Abholung:** Code mit dem Algorithmus berechnet (Tag 349, `5`, letzte 11 Ziffern `52962043967`) und als Strichcode vom Handybildschirm an der Packstation gescannt — **die Packstation hat geöffnet**. Der Strichcode aus der damaligen Rechner-Version (klein, 1,4-px-Module, 55 px hoch) wurde vorher nicht gelesen; eine große, scharfe Darstellung desselben Codes schon. Der Rechner zeigt seither die große Version.
+- **Einschränkung:** Auf dem Bildschirm waren zwei Kandidaten zu sehen: `3495 5296 2043 9674` (Regel) und `3491 5296 2043 9676` (ganze 12-stellige Nummer). Vermutlich wurde der erste gelesen. Dafür spricht, dass `3491…` keiner bisherigen Karte entspricht; belegt ist es nicht.
+- **Beobachtung:** Erster Beleg, dass ein Scanner den Strichcode vom Bildschirm annimmt, dass die Regel „letzte 11 Ziffern" auch für 12-stellige Nummern gilt und dass der Code auch bei „Abholung nur per App" funktioniert — jeweils unter der Einschränkung oben. Weil der Code berechnet und nicht abgelesen ist, belegt K6 die `5` an Stelle 4 nur, wenn Kandidat 1 gescannt wurde.
 
 ## Nebenbefund: Nummernkreis
 

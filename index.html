@@ -109,7 +109,7 @@
   .src{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;
     letter-spacing:.06em;margin-bottom:8px}
   .calc{font-family:var(--mono);font-size:.86rem;margin-top:8px;word-break:break-word}
-  svg.bc{max-width:100%;height:auto;display:block}
+  svg.bc{width:100%;height:auto;display:block}
   button.auto{margin-top:12px;width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);
     background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
   .events{margin-top:8px;display:grid;gap:6px}
@@ -236,18 +236,26 @@
 
   function barcodeHTML(){
     return '<div style="margin-top:14px;text-align:center">'+
-      '<div style="background:#fff;padding:14px 4px;border-radius:10px;display:inline-block;max-width:100%;overflow-x:auto">'+
+      '<div style="background:#fff;padding:12px 0;border-radius:10px">'+
         '<svg class="bc"></svg>'+
       '</div>'+
-      '<div class="muted" style="font-size:.78rem;margin-top:8px">Strichcode dieses Codes (Interleaved&nbsp;2&nbsp;of&nbsp;5) — gleicher Typ und gleicher Inhalt wie der Strichcode auf der Karte, an drei Benachrichtigungen nachgelesen. <b>Experimentell:</b> ob ein Packstation-/Filial-Scanner ihn vom Bildschirm annimmt, ist nicht erprobt. Zur Abholung gelten Code/Karte + Ausweis.</div>'+
+      '<div class="muted" style="font-size:.78rem;margin-top:8px">Strichcode dieses Codes (Interleaved&nbsp;2&nbsp;of&nbsp;5) — gleicher Typ und gleicher Inhalt wie der Strichcode auf der Karte, an drei Benachrichtigungen nachgelesen. Eine Packstation hat ihn einmal vom Handybildschirm angenommen (K6) — Bildschirm hell, Strichcode ganz im Bild. Mehr als ein Versuch ist das noch nicht.</div>'+
       '</div>';
   }
   function drawBarcode(root, code){
     var el=root.querySelector(".bc");
     if(!el || typeof JsBarcode==="undefined") return;
     // Interleaved 2 of 5 wie auf der Karte; braucht links/rechts eine Ruhezone von mind. 10 Modulen.
-    try{ JsBarcode(el, code, {format:"ITF", displayValue:true, fontSize:15, height:55, width:1.4,
-      marginTop:0, marginBottom:0, marginLeft:18, marginRight:18}); }catch(e){}
+    // Ganzzahlige Modulbreite + viewBox + crispEdges: scharfe Kanten in jeder Bildschirmgröße.
+    // Der frühere kleine Strichcode (1,4 px Module, 55 px hoch) wurde an der Packstation nicht gelesen,
+    // ein großer, scharfer mit demselben Inhalt schon (K6, DATENPUNKTE.md).
+    try{
+      JsBarcode(el, code, {format:"ITF", displayValue:true, fontSize:26, height:230, width:3,
+        marginTop:6, marginBottom:4, marginLeft:33, marginRight:33, background:"#ffffff"});
+      var w=parseFloat(el.getAttribute("width")), h=parseFloat(el.getAttribute("height"));
+      if(w && h){ el.setAttribute("viewBox","0 0 "+w+" "+h); el.removeAttribute("width"); el.removeAttribute("height"); }
+      el.setAttribute("shape-rendering","crispEdges");
+    }catch(e){}
   }
   function digits(s){return (s||"").replace(/\D/g,"");}
   function weightedSum(b15){

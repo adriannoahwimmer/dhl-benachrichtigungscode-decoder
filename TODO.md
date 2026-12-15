@@ -36,7 +36,8 @@ Was pro Karte gebraucht wird, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md#neue-ka
 ## Offene Fragen
 
 - **Stelle 4:** Bei allen fünf Karten `5`. Gilt das auch außerhalb von Karlsruhe, 2026 und DHL-Paketen? Klärt sich über die Datenpunkte oben.
-- **Strichcode am Gerät:** Typ und Inhalt stimmen mit der Karte überein (an K3 ausgelesen). Unerprobt ist, ob ein Scanner den Strichcode vom Bildschirm annimmt — bei der nächsten eigenen Karte an der Packstation ausprobieren.
+- **Strichcode am Gerät:** Einmal erprobt (K6): Die Packstation hat den großen, scharfen Strichcode vom Handybildschirm angenommen, den kleinen aus der alten Rechner-Version nicht. Offen: Filial-Scanner, und ein Versuch, bei dem nur **ein** Strichcode auf dem Bildschirm ist (bei K6 waren zwei Kandidaten sichtbar).
+- **12-stellige Sendungsnummern:** K6 (12 Ziffern) passt zur Regel „letzte 11 Ziffern“ — sofern die Packstation Kandidat 1 gelesen hat.
 - **Sendungsnummern mit Buchstaben** (16-stellig, beginnen mit `JJD`): Welche Zeichen dann als „letzte 11 Ziffern" in den Code eingehen, ist ungeprüft. Alle bisherigen Karten haben 20-stellige, rein numerische Nummern.
 
 ## Neue Datenpunkte einarbeiten
