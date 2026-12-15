@@ -41,7 +41,7 @@ Beide Eingaben für den Rechner stehen in der DHL-Sendungsverfolgung:
 
 Der Rechner kann den Tag des Zustellversuchs auch selbst abfragen, sodass nur noch die Sendungsnummer einzutippen ist. Dafür liegt in [`worker/`](worker/README.md) ein kleiner Cloudflare-Worker, der die offizielle [DHL-API „Shipment Tracking – Unified"](https://developer.dhl.com/api-reference/shipment-tracking) abfragt und den DHL-Schlüssel für sich behält. Die Funktion ist erst aktiv, wenn der Worker eingerichtet und seine URL in `index.html` eingetragen ist; die Sendungsnummer wird dann an DHL übermittelt. Ohne Worker bleibt alles im Browser.
 
-> ℹ️ Der Strichcode auf der Karte ist ein **Interleaved 2 of 5** und enthält genau die 16 Ziffern des Benachrichtigungscodes (an einer Karte ausgelesen, siehe [`DATENPUNKTE.md`](DATENPUNKTE.md)). Der Rechner erzeugt denselben Typ. **Experimentell** bleibt, ob ein Packstation-/Filial-Scanner ihn vom Bildschirm annimmt — zur Abholung gelten weiterhin Code/Karte + Ausweis.
+> ℹ️ Der Strichcode auf der Karte ist ein **Interleaved 2 of 5** und enthält genau die 16 Ziffern des Benachrichtigungscodes (an einer Karte und zwei Briefen ausgelesen, siehe [`DATENPUNKTE.md`](DATENPUNKTE.md)). Der Rechner erzeugt denselben Typ. **Experimentell** bleibt, ob ein Packstation-/Filial-Scanner ihn vom Bildschirm annimmt — zur Abholung gelten weiterhin Code/Karte + Ausweis.
 
 ## Aufbau des 16-stelligen Codes
 
@@ -61,7 +61,7 @@ Der Rechner kann den Tag des Zustellversuchs auch selbst abfragen, sodass nur no
 | 5–15 | die letzten 11 Ziffern der Sendungsnummer | `81789705345` |
 | 16 | Prüfziffer (GS1-/mod-10) | `1` |
 
-> **Stelle 4 ist kein Wochentag.** Diese frühere Deutung passte nur, weil die ersten Karten von einem Samstag stammten (Mo=0 → Sa=5). Inzwischen gibt es eine Karte mit Zustellversuch am **Freitag** und eine mit erstem Abholtag am **Montag** — beide tragen ebenfalls `5`. Offen ist nur noch, ob die `5` auch außerhalb von Karlsruhe, 2026 und DHL-Paketen gilt. Details in [`DATENPUNKTE.md`](DATENPUNKTE.md).
+> **Stelle 4 ist kein Wochentag.** Diese frühere Deutung passte nur, weil die ersten Karten von einem Samstag stammten (Mo=0 → Sa=5). Inzwischen gibt es Karten mit Zustellversuch am **Freitag** und am **Montag** und mit erstem Abholtag am **Montag** und am **Dienstag** — alle tragen ebenfalls `5`. Offen ist nur noch, ob die `5` auch außerhalb von Karlsruhe, 2026 und DHL-Paketen gilt. Details in [`DATENPUNKTE.md`](DATENPUNKTE.md).
 
 ### Prüfziffer-Algorithmus
 
@@ -91,6 +91,8 @@ Reale Karten, Personendaten entfernt (siehe [`test_vectors.json`](test_vectors.j
 | `3045 8178 9705 3451` | `0034 0433 8817 8970 5345` | Sa, 31.10.2026 | Sa, 31.10.2026 (Packstation) |
 | `3045 3765 4115 8376` | `0034 0434 6376 5411 5837` | Sa, 31.10.2026 | Mo, 02.11.2026 (Filiale) |
 | `3385 1913 6881 3766` | `… 1913 6881 376` | Fr, 04.12.2026 | Sa, 05.12.2026 (Filiale) |
+| `3245 3765 4140 8220` | `0034 0434 6376 5414 0822` | Fr, 20.11.2026 | Sa, 21.11.2026 (Filiale, Brief) |
+| `3415 3765 4156 3117` | `0034 0434 6376 5415 6311` | Mo, 07.12.2026 | Di, 08.12.2026 (Filiale, Brief) |
 
 Was zu jeder Karte bekannt ist und was sie beweist, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md).
 
@@ -101,7 +103,7 @@ Stand Dezember 2026, laut den verlinkten Seiten:
 | Situation | Was du bekommst |
 |---|---|
 | Zustellversuch scheitert, Zusteller wirft die Karte ein | Gelbe Karte mit dem 16-stelligen Benachrichtigungscode — sofort im Briefkasten. |
-| Zusteller hat die Karte nicht eingeworfen | Die Karte kommt per Post nach. DHL bittet um [3 bis 4 Tage Geduld](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/packstation/probleme-loesungen.html). Steht im Sendungsverlauf der Zusatz „Benachrichtigungskarte wird per Brief zugestellt", kommt sie laut [Paketda](https://www.paketda.de/status-sendung-abholung-filiale-agentur-gebracht.html) 1–2 Tage später mit der Briefpost. |
+| Zusteller hat die Karte nicht eingeworfen | Ein Benachrichtigungsbrief (A4, „Wir haben eine Sendung für Sie.") kommt per Post nach — mit **demselben 16-stelligen Code** samt Strichcode wie auf der gelben Karte (an zwei Briefen geprüft). Im Sendungsverlauf steht dann „Die zur Abholung benötigten Informationen werden Ihnen in 1-2 Werktagen per Brief zugestellt." DHL bittet um [3 bis 4 Tage Geduld](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/packstation/probleme-loesungen.html). Steht im Sendungsverlauf der Zusatz „Benachrichtigungskarte wird per Brief zugestellt", kommt sie laut [Paketda](https://www.paketda.de/status-sendung-abholung-filiale-agentur-gebracht.html) 1–2 Tage später mit der Briefpost. |
 | Du bist vollständig registrierter DHL-Kunde | Statt der Papierkarte die [digitale Zustellbenachrichtigung](https://www.dhl.de/zustellinfo) per E-Mail bzw. in der Post & DHL App, sobald die Sendung am Abholort liegt. Sie enthält ebenfalls einen Benachrichtigungscode (ob er dem Karten-Code entspricht, ist hier nicht geprüft). |
 | Sendung war **direkt** an eine Packstation adressiert | Keine Karte. Stattdessen der [Abholcode in der App](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/packstation/abholcode.html) (10-stellig, beginnt mit `A`, wechselt alle 120 Sekunden) — den kann dieser Rechner **nicht** berechnen. |
 | Sendung liegt in einer **Filiale** | Die Karte ist zur Abholung nicht nötig, der Ausweis genügt. |
@@ -114,7 +116,7 @@ Die genaue Formel und die Stellenaufteilung habe ich daraus per Reverse-Engineer
 
 ## Mithelfen
 
-Der Aufbau basiert bisher auf drei Karten — alle aus Karlsruhe, aus 2026 und für DHL-Pakete. Besonders wertvoll sind deshalb Karten aus **anderen Regionen**, aus **anderen Jahren** und für **Briefe/Einschreiben**. Welche Angaben pro Karte gebraucht werden, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md#neue-karte-eintragen). Gerne ein Issue öffnen. Was sonst noch offen ist, steht in [`TODO.md`](TODO.md).
+Der Aufbau basiert bisher auf fünf Benachrichtigungen (drei Karten, zwei nachgeschickte Briefe) — alle aus Karlsruhe, aus 2026 und für DHL-Pakete. Besonders wertvoll sind deshalb Karten aus **anderen Regionen**, aus **anderen Jahren** und für **Briefsendungen/Einschreiben**. Welche Angaben pro Karte gebraucht werden, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md#neue-karte-eintragen). Gerne ein Issue öffnen. Was sonst noch offen ist, steht in [`TODO.md`](TODO.md).
 
 > 🔒 **Privatsphäre:** Beim Teilen von Fotos oder Codes bitte Name, Anschrift und die volle Sendungsnummer schwärzen — die letzten 11 Ziffern reichen.
 

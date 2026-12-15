@@ -20,7 +20,7 @@ const CACHE_SECONDS = 600; // schont das DHL-Kontingent (250 Abrufe/Tag im Einst
 
 // Verlaufszeilen, die den Zustellversuch markieren. Der Tag dieser Zeile steht im Code.
 const ATTEMPT_PATTERNS = [
-  /konnte nicht zugestellt werden/i, // belegt für Filiale und Packstation, siehe DATENPUNKTE.md
+  /konnte nicht zugestellt werden/i, // belegt für Filiale, Packstation und Brief-Benachrichtigung, siehe DATENPUNKTE.md
   /zustellung nicht möglich/i,       // ältere Formulierung
   /could not be delivered/i,         // englische Fassung
 ];

@@ -61,4 +61,4 @@ Menünamen bei DHL und Cloudflare können leicht abweichen.
 node worker/test.mjs
 ```
 
-Prüft den Worker gegen die Sendungsverläufe der Karten K1–K3: Er muss jeweils den Tag des Zustellversuchs liefern und nicht den Tag, an dem die Sendung abholbereit war.
+Prüft den Worker gegen die Sendungsverläufe der Karten K1–K5: Er muss jeweils den Tag des Zustellversuchs liefern und nicht den Tag, an dem die Sendung abholbereit war.

@@ -1,6 +1,6 @@
 # To-do
 
-Stand: 09.12.2026. Was offen ist, getrennt nach dem, was einen Rechner braucht, und dem, was unterwegs geht.
+Stand: 15.12.2026. Was offen ist, getrennt nach dem, was einen Rechner braucht, und dem, was unterwegs geht.
 
 ## Am Rechner (geht nicht am Handy)
 
@@ -28,19 +28,19 @@ Was pro Karte gebraucht wird, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md#neue-ka
 - [ ] Karte aus einer **anderen Stadt/Region** (Freunde, Familie)
 - [ ] Karte aus einem **anderen Jahr** (ab Januar 2027 oder eine alte, aufgehobene)
 - [ ] Karte für einen **Brief oder ein Einschreiben** statt für ein Paket
-- [ ] Eine **per Post nachgeschickte** Karte — hat sie denselben Code-Aufbau?
+- [x] Eine **per Post nachgeschickte** Benachrichtigung — erledigt mit K4 und K5 (Brief): gleicher Code-Aufbau, gleicher Strichcode-Typ
 - [ ] Eine **digitale Zustellbenachrichtigung** (E-Mail/App) — steht darin derselbe 16-stellige Code?
 - [ ] K1: Originalfoto heraussuchen → Kennung unten rechts notieren und Strichcode auslesen (Vergleich mit K3)
 - [ ] K2: Kartenfoto, falls noch vorhanden → Aufdruck „Ab …" bestätigt den ersten Abholtag (bisher nur aus dem Sendungsverlauf)
 
 ## Offene Fragen
 
-- **Stelle 4:** Bei allen drei Karten `5`. Gilt das auch außerhalb von Karlsruhe, 2026 und DHL-Paketen? Klärt sich über die Datenpunkte oben.
+- **Stelle 4:** Bei allen fünf Karten `5`. Gilt das auch außerhalb von Karlsruhe, 2026 und DHL-Paketen? Klärt sich über die Datenpunkte oben.
 - **Strichcode am Gerät:** Typ und Inhalt stimmen mit der Karte überein (an K3 ausgelesen). Unerprobt ist, ob ein Scanner den Strichcode vom Bildschirm annimmt — bei der nächsten eigenen Karte an der Packstation ausprobieren.
 - **Sendungsnummern mit Buchstaben** (16-stellig, beginnen mit `JJD`): Welche Zeichen dann als „letzte 11 Ziffern" in den Code eingehen, ist ungeprüft. Alle bisherigen Karten haben 20-stellige, rein numerische Nummern.
 
 ## Neue Datenpunkte einarbeiten
 
-1. Eintrag in [`test_vectors.json`](test_vectors.json) ergänzen (Felder wie bei K1–K3).
+1. Eintrag in [`test_vectors.json`](test_vectors.json) ergänzen (Felder wie bei K1–K5).
 2. `python decode.py`, `python hypothesen.py` und `node worker/test.mjs` laufen lassen.
 3. Karte in [`DATENPUNKTE.md`](DATENPUNKTE.md) beschreiben; wenn sich am Aufbau etwas ändert, auch [`ALGORITHM.md`](ALGORITHM.md), [`README.md`](README.md) und den Rechner anpassen.

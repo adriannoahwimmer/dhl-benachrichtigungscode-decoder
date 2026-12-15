@@ -9,7 +9,9 @@
     "karte": "Aufdruck der Karte, soweit ein Foto vorliegt; null = kein Foto dokumentiert",
     "strichcode": "Typ und Inhalt des Strichcodes auf der Karte, aus dem Foto ausgelesen; null = nicht auslesbar oder kein Foto",
     "sendungsverlauf": "Zeilen des 'Detaillierten Sendungsverlaufs' auf dhl.de, älteste zuerst; Adressen durch … ersetzt; zeit in Ortszeit",
-    "sendungsverlauf_vollstaendig": "false = spätere Zeilen wurden nicht erfasst"
+    "sendungsverlauf_vollstaendig": "false = spätere Zeilen wurden nicht erfasst",
+    "benachrichtigung": "Form der Benachrichtigung: 'Karte' (gelbe Karte, vom Zusteller eingeworfen) oder 'Brief' (A4-Anschreiben, 1-2 Werktage später per Post)",
+    "zustellversuch_uhrzeit": "Uhrzeit der Verlaufszeile 'konnte nicht zugestellt werden'; weicht der Aufdruck ab, steht er unter karte.zustellversuch"
   },
   "vektoren": [
     {
@@ -71,7 +73,8 @@
           "text": "Die Sendung liegt in der Packstation … zur Abholung bereit.",
           "ort": "Karlsruhe"
         }
-      ]
+      ],
+      "benachrichtigung": "Karte"
     },
     {
       "id": "K2",
@@ -181,7 +184,8 @@
           "zeit": "2026-11-18T10:47",
           "text": "Die Sendung wurde zugestellt."
         }
-      ]
+      ],
+      "benachrichtigung": "Karte"
     },
     {
       "id": "K3",
@@ -254,6 +258,177 @@
         },
         {
           "zeit": "2026-12-05T16:38",
+          "text": "Der Empfänger hat die Sendung in der Filiale abgeholt."
+        }
+      ],
+      "benachrichtigung": "Karte"
+    },
+    {
+      "id": "K4",
+      "code": "3245376541408220",
+      "sendungsnummer": "00340434637654140822",
+      "zustellversuch": "2026-11-20",
+      "zustellversuch_uhrzeit": "14:45",
+      "wochentag_zustellversuch": "Freitag",
+      "abholung_ab": "2026-11-21",
+      "abholung_ab_quelle": "Brief: 'Abholung ab 21.11.2026, 12:00 Uhr'; laut Sendungsverlauf schon am 20.11. um 15:16 abholbereit",
+      "abholort": "Filiale",
+      "lagerfrist": "7 Werktage",
+      "region": "Karlsruhe",
+      "benachrichtigung": "Brief",
+      "ausgang": "nicht abgeholt, Rücksendung an den Absender (zugestellt 03.12.2026)",
+      "quellen": [
+        "Foto des Briefs",
+        "DHL-Sendungsverlauf"
+      ],
+      "karte": {
+        "zustellversuch": "leider haben wir Sie am 20.11.2026 um 14:46 Uhr nicht persönlich angetroffen und Ihre Sendung in eine Filiale umgeleitet.",
+        "briefdatum": "20.11.2026",
+        "absender": "DP AG ZB/ZSP, Weingarten",
+        "abholort": "Postfiliale 670",
+        "oeffnungszeiten": "Mo-Sa 08:00-20:00",
+        "lagerfrist": "Ihre Sendung liegt 7 Werktage zur Abholung bereit",
+        "abholung_ab": "Abholung ab 21.11.2026, 12:00 Uhr",
+        "sendungsinfo": "DHL PAKET",
+        "kennung": null,
+        "foto": "nicht im Repo (enthält Empfängerdaten)"
+      },
+      "strichcode": {
+        "typ": "ITF (Interleaved 2 of 5)",
+        "inhalt": "3245376541408220",
+        "gleich_code": true,
+        "ausgelesen_mit": "zxing-cpp aus dem Foto des Briefs"
+      },
+      "sendungsverlauf_vollstaendig": true,
+      "sendungsverlauf": [
+        {
+          "zeit": "2026-11-19T12:49",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Eutingen im Gäu"
+        },
+        {
+          "zeit": "2026-11-19T16:01",
+          "text": "Die Sendung wurde elektronisch angekündigt. Sobald die Sendung von uns bearbeitet wurde, erhalten Sie weitere Informationen."
+        },
+        {
+          "zeit": "2026-11-19T20:22",
+          "text": "Die Sendung wird für die Verladung ins Zustellfahrzeug vorbereitet."
+        },
+        {
+          "zeit": "2026-11-20T08:08",
+          "text": "Die Sendung wurde in das Zustellfahrzeug geladen. Die Zustellung erfolgt voraussichtlich heute."
+        },
+        {
+          "zeit": "2026-11-20T14:45",
+          "text": "Die Sendung konnte nicht zugestellt werden und wird zur Abholung in die Filiale … gebracht. Die zur Abholung benötigten Informationen werden Ihnen in 1-2 Werktagen per Brief zugestellt."
+        },
+        {
+          "zeit": "2026-11-20T15:16",
+          "text": "Die Sendung liegt ab sofort in der Filiale … zur Abholung bereit."
+        },
+        {
+          "zeit": "2026-11-30T11:05",
+          "text": "Der Empfänger hat die Sendung innerhalb der siebentägigen Lagerfrist nicht in der Filiale abgeholt."
+        },
+        {
+          "zeit": "2026-12-01T14:45",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-12-02T17:52",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-12-02T23:30",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Eutingen im Gäu"
+        },
+        {
+          "zeit": "2026-12-03T10:27",
+          "text": "Die Sendung wurde in das Zustellfahrzeug geladen. Die Zustellung erfolgt voraussichtlich heute."
+        },
+        {
+          "zeit": "2026-12-03T11:19",
+          "text": "Die Sendung wurde zugestellt."
+        }
+      ]
+    },
+    {
+      "id": "K5",
+      "code": "3415376541563117",
+      "sendungsnummer": "00340434637654156311",
+      "zustellversuch": "2026-12-07",
+      "zustellversuch_uhrzeit": "10:37",
+      "wochentag_zustellversuch": "Montag",
+      "abholung_ab": "2026-12-08",
+      "abholung_ab_quelle": "Brief: 'Abholung ab 08.12.2026, 15:00 Uhr'; laut Sendungsverlauf schon am 07.12. um 14:41 abholbereit",
+      "abholort": "Filiale",
+      "lagerfrist": "7 Werktage",
+      "region": "Karlsruhe",
+      "benachrichtigung": "Brief",
+      "ausgang": "abgeholt am 10.12.2026",
+      "quellen": [
+        "Foto des Briefs",
+        "DHL-Sendungsverlauf"
+      ],
+      "karte": {
+        "zustellversuch": "leider haben wir Sie am 07.12.2026 um 10:38 Uhr nicht persönlich angetroffen und Ihre Sendung in eine Filiale umgeleitet.",
+        "briefdatum": "07.12.2026",
+        "absender": "DP AG ZB/ZSP, Weingarten",
+        "abholort": "Postfiliale 401",
+        "oeffnungszeiten": "Mo-Fr 08:00-12:30, 14:30-18:00, Sa 08:00-13:00",
+        "lagerfrist": "Ihre Sendung liegt 7 Werktage zur Abholung bereit",
+        "abholung_ab": "Abholung ab 08.12.2026, 15:00 Uhr",
+        "sendungsinfo": "DHL PAKET",
+        "kennung": "Seitenaufdruck: 0000 p02s/ PKBSVV0277561869_4_1_A1 // 284068 15780 15780 1/1",
+        "foto": "nicht im Repo (enthält Empfängerdaten)"
+      },
+      "strichcode": {
+        "typ": "ITF (Interleaved 2 of 5)",
+        "inhalt": "3415376541563117",
+        "gleich_code": true,
+        "ausgelesen_mit": "zxing-cpp aus dem Foto des Briefs"
+      },
+      "sendungsverlauf_vollstaendig": true,
+      "sendungsverlauf": [
+        {
+          "zeit": "2026-12-04T16:01",
+          "text": "Die Sendung wurde elektronisch angekündigt. Sobald die Sendung von uns bearbeitet wurde, erhalten Sie weitere Informationen."
+        },
+        {
+          "zeit": "2026-12-04T19:13",
+          "text": "Die Sendung wurde von DHL bearbeitet und wird für den Weitertransport in die Region des Empfängers vorbereitet.",
+          "ort": "Eutingen im Gäu"
+        },
+        {
+          "zeit": "2026-12-05T01:09",
+          "text": "Die Sendung ist in der Region des Empfängers angekommen und wird im nächsten Schritt zur Zustellbasis transportiert.",
+          "ort": "Bruchsal"
+        },
+        {
+          "zeit": "2026-12-05T08:37",
+          "text": "Die Sendung wird für die Verladung ins Zustellfahrzeug vorbereitet."
+        },
+        {
+          "zeit": "2026-12-05T09:36",
+          "text": "Die Zustellung der Sendung verzögert sich. Sie erfolgt in den nächsten Werktagen."
+        },
+        {
+          "zeit": "2026-12-07T09:09",
+          "text": "Die Sendung wurde in das Zustellfahrzeug geladen. Die Zustellung erfolgt voraussichtlich heute."
+        },
+        {
+          "zeit": "2026-12-07T10:37",
+          "text": "Die Sendung konnte nicht zugestellt werden und wird zur Abholung in die Filiale … gebracht. Die zur Abholung benötigten Informationen werden Ihnen in 1-2 Werktagen per Brief zugestellt."
+        },
+        {
+          "zeit": "2026-12-07T14:41",
+          "text": "Die Sendung liegt ab sofort in der Filiale … zur Abholung bereit."
+        },
+        {
+          "zeit": "2026-12-10T16:30",
           "text": "Der Empfänger hat die Sendung in der Filiale abgeholt."
         }
       ]

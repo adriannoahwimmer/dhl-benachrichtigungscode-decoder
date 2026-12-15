@@ -4,7 +4,7 @@ Jede Benachrichtigungskarte ist ein Datenpunkt. Diese Datei hält fest, was zu j
 
 Die vollständigen Rohdaten stehen maschinenlesbar in [`test_vectors.json`](test_vectors.json): pro Karte der Code, der Kartenaufdruck, der Strichcode und **jede Zeile des Sendungsverlaufs** mit Zeitpunkt. Hier steht die lesbare Auswertung; die Tabellen unten zeigen nur die entscheidenden Verlaufszeilen.
 
-Stand: 09.12.2026 — drei Karten, alle aus Karlsruhe, alle DHL Paket, alle aus 2026.
+Stand: 15.12.2026 — fünf Benachrichtigungen (drei eingeworfene Karten, zwei per Post nachgeschickte Briefe), alle aus Karlsruhe, alle DHL Paket, alle aus 2026.
 
 ## Überblick
 
@@ -13,20 +13,23 @@ Stand: 09.12.2026 — drei Karten, alle aus Karlsruhe, alle DHL Paket, alle aus 
 | K1 | `3045 8178 9705 3451` | Sa 31.10.2026, 10:06 | Sa 31.10.2026 | Packstation | 9 Tage | 5 |
 | K2 | `3045 3765 4115 8376` | Sa 31.10.2026, 10:05 | Mo 02.11.2026 | Filiale | – | 5 |
 | K3 | `3385 1913 6881 3766` | Fr 04.12.2026, 15:01 | Sa 05.12.2026 | Filiale | 7 Werktage | 5 |
+| K4 | `3245 3765 4140 8220` | Fr 20.11.2026, 14:45 | Sa 21.11.2026 (Brief) | Filiale, Brief | 7 Werktage | 5 |
+| K5 | `3415 3765 4156 3117` | Mo 07.12.2026, 10:37 | Di 08.12.2026 (Brief) | Filiale, Brief | 7 Werktage | 5 |
 
-Die drei Karten unterscheiden sich im Wochentag des Zustellversuchs (Sa, Sa, Fr), im Wochentag des ersten Abholtags (Sa, Mo, Sa), im Abholort, in der Lagerfrist und in der Uhrzeit. Stelle 4 ist trotzdem immer `5`.
+Die fünf Benachrichtigungen unterscheiden sich im Wochentag des Zustellversuchs (Sa, Sa, Fr, Fr, Mo), im Wochentag des ersten Abholtags (Sa, Mo, Sa, Sa, Di), im Abholort, in der Lagerfrist, in der Uhrzeit und in der Form (Karte oder Brief). Stelle 4 ist trotzdem immer `5`.
 
 ## Was die Karten zusammen beweisen
 
 | Aussage | Beleg | Status |
 |---|---|---|
-| Stellen 5–15 = letzte 11 Ziffern der Sendungsnummer | K1, K2, K3 | belegt |
-| Stelle 16 = mod-10-Prüfziffer (von rechts ×1, ×3) | K1, K2, K3 | belegt |
-| Stellen 1–3 = Tag des Jahres des **Zustellversuchs** | K2: Versuch Tag 304, abholbereit Tag 306 → Code `304`. K3: Versuch Tag 338, abholbereit Tag 339 → Code `338`. | belegt |
-| Stelle 4 = Wochentag des Zustellversuchs | K3: Freitag wäre 4 (Mo=0), Karte zeigt 5 | **widerlegt** |
-| Stelle 4 = Wochentag des ersten Abholtags | K2: Montag wäre 0 (Mo=0), Karte zeigt 5 | **widerlegt** |
-| Stelle 4 = feste Kennziffer `5` | K1, K2, K3 | passt; offen bleibt, ob sie von Jahr, Region oder Produkt abhängt |
-| Strichcode auf der Karte = Interleaved 2 of 5 mit genau den 16 Ziffern des Codes | K3 (aus dem Kartenfoto ausgelesen) | belegt an einer Karte |
+| Stellen 5–15 = letzte 11 Ziffern der Sendungsnummer | K1–K5 | belegt |
+| Stelle 16 = mod-10-Prüfziffer (von rechts ×1, ×3) | K1–K5 | belegt |
+| Stellen 1–3 = Tag des Jahres des **Zustellversuchs** | K2: Versuch Tag 304, abholbereit Tag 306 → Code `304`. K3: Versuch Tag 338, abholbereit Tag 339 → Code `338`. K4 (`324`) und K5 (`341`) ebenso. | belegt |
+| Stelle 4 = Wochentag des Zustellversuchs | K3, K4: Freitag wäre 4, K5: Montag wäre 0 (Mo=0), alle zeigen 5 | **widerlegt** |
+| Stelle 4 = Wochentag des ersten Abholtags | K2: Montag wäre 0, K5: Dienstag wäre 1 (Mo=0), beide zeigen 5 | **widerlegt** |
+| Stelle 4 = feste Kennziffer `5` | K1–K5 | passt; offen bleibt, ob sie von Jahr, Region oder Produkt abhängt |
+| Strichcode auf der Karte = Interleaved 2 of 5 mit genau den 16 Ziffern des Codes | K3, K4, K5 (aus den Fotos ausgelesen) | belegt an einer Karte und zwei Briefen |
+| Der nachgeschickte Brief trägt denselben Code wie eine eingeworfene Karte | K4, K5: gleicher Aufbau, gleiche Prüfziffer, gleicher Strichcode-Typ | belegt |
 
 `python hypothesen.py` rechnet diese und weitere Deutungen gegen alle Karten nach.
 
@@ -79,24 +82,65 @@ Die drei Karten unterscheiden sich im Wochentag des Zustellversuchs (Sa, Sa, Fr)
 - **Strichcode:** Aus dem Kartenfoto ausgelesen (zxing-cpp): Typ **Interleaved 2 of 5 (ITF)**, Inhalt `3385191368813766` — exakt der aufgedruckte Code, ohne Zusatzzeichen. Der Rechner erzeugt seither denselben Typ.
 - **Beobachtung:** Erste Karte mit Zustellversuch an einem Freitag. Sie widerlegt die ursprüngliche Deutung „Stelle 4 = Wochentag des Zustellversuchs" und zeigt, dass der Tag in den Stellen 1–3 der Zustellversuch ist (338), nicht der Abholtag (339).
 
+## K4 — Freitag, Filiale, Benachrichtigung per Brief, nicht abgeholt
+
+- **Code:** `3245 3765 4140 8220`, Sendungsnummer `00340434637654140822`
+- **Form:** Keine eingeworfene Karte, sondern ein A4-Brief („Wir haben eine Sendung für Sie."), Absender DP AG ZB/ZSP Weingarten, Briefdatum 20.11.2026.
+- **Brief:** „leider haben wir Sie am 20.11.2026 um 14:46 Uhr nicht persönlich angetroffen und Ihre Sendung in eine Filiale umgeleitet", Abholort Postfiliale 670 (Mo–Sa 08:00–20:00), „Ihre Sendung liegt 7 Werktage zur Abholung bereit", „Abholung ab 21.11.2026, 12:00 Uhr", Sendungsinfo „DHL PAKET". Foto nicht im Repo (enthält Empfängerdaten).
+- **Sendungsverlauf (dhl.de):**
+
+  | Zeitpunkt | Eintrag |
+  |---|---|
+  | Fr 20.11., 08:08 | In das Zustellfahrzeug geladen |
+  | Fr 20.11., 14:45 | „Die Sendung konnte nicht zugestellt werden und wird zur Abholung in die Filiale … gebracht. Die zur Abholung benötigten Informationen werden Ihnen in 1-2 Werktagen per Brief zugestellt." |
+  | Fr 20.11., 15:16 | Liegt in der Filiale zur Abholung bereit |
+  | Mo 30.11., 11:05 | Innerhalb der siebentägigen Lagerfrist nicht abgeholt |
+  | ab Di 01.12. | Rücksendung an den Absender (zugestellt Do 03.12.) |
+
+- **Strichcode:** Aus dem Foto ausgelesen (zxing-cpp): **ITF**, Inhalt `3245376541408220` — exakt der aufgedruckte Code.
+- **Beobachtung:** Erste Benachrichtigung per Brief. Code, Prüfziffer und Strichcode folgen demselben Aufbau wie bei den Karten. Die Uhrzeit im Brief (14:46) liegt eine Minute nach der Verlaufszeile (14:45); bei K1 und K3 waren beide gleich. „Abholung ab" im Brief ist der Folgetag, obwohl die Sendung laut Verlauf schon am 20.11. um 15:16 bereitlag.
+
+## K5 — Montag, Filiale, Benachrichtigung per Brief
+
+- **Code:** `3415 3765 4156 3117`, Sendungsnummer `00340434637654156311`
+- **Form:** A4-Brief wie bei K4, Briefdatum 07.12.2026. Seitenaufdruck (vermutlich Druckauftrag): `0000 p02s/ PKBSVV0277561869_4_1_A1 // 284068 15780 15780 1/1`.
+- **Brief:** „leider haben wir Sie am 07.12.2026 um 10:38 Uhr nicht persönlich angetroffen …", Abholort Postfiliale 401 (Mo–Fr 08:00–12:30 und 14:30–18:00, Sa 08:00–13:00), 7 Werktage, „Abholung ab 08.12.2026, 15:00 Uhr", „DHL PAKET". Foto nicht im Repo.
+- **Sendungsverlauf (dhl.de):**
+
+  | Zeitpunkt | Eintrag |
+  |---|---|
+  | Sa 05.12., 09:36 | „Die Zustellung der Sendung verzögert sich." (kein Zustellversuch) |
+  | Mo 07.12., 09:09 | In das Zustellfahrzeug geladen |
+  | Mo 07.12., 10:37 | „Die Sendung konnte nicht zugestellt werden und wird zur Abholung in die Filiale … gebracht. … per Brief zugestellt." |
+  | Mo 07.12., 14:41 | Liegt in der Filiale zur Abholung bereit |
+  | Do 10.12., 16:30 | In der Filiale abgeholt |
+
+- **Strichcode:** ITF, Inhalt `3415376541563117` — exakt der aufgedruckte Code.
+- **Beobachtung:** Erste Benachrichtigung mit Zustellversuch an einem **Montag** und erstem Abholtag an einem **Dienstag** — Stelle 4 ist trotzdem `5`. Wieder liegt die Uhrzeit im Brief (10:38) eine Minute nach der Verlaufszeile (10:37).
+
+## Nebenbefund: Nummernkreis
+
+K2, K4 und K5 stammen vom selben Absender und beginnen alle mit `0034043463765`. Bei dieser Sendungsnummer-Familie unterscheiden sich die Codes deshalb nur in Tag, den letzten Ziffern und der Prüfziffer.
+
 ## Was im Sendungsverlauf zu suchen ist
 
 Der Tag für den Rechner steht in genau einer Zeile. Ihr Wortlaut bisher:
 
 - Filiale: „Die Sendung konnte nicht zugestellt werden und wird in die Filiale *Adresse* gebracht. …"
 - Packstation: „Die Sendung konnte nicht zugestellt werden und wird in eine Packstation gebracht."
+- Filiale mit Brief-Benachrichtigung: „Die Sendung konnte nicht zugestellt werden und wird zur Abholung in die Filiale *Adresse* gebracht. Die zur Abholung benötigten Informationen werden Ihnen in 1-2 Werktagen per Brief zugestellt."
 
 Gemeinsamer Teil: **„konnte nicht zugestellt werden"**. Danach sucht auch der [Worker](worker/README.md).
 
 ## Welche Karten jetzt am meisten helfen
 
-Alle bisherigen Karten teilen Jahr (2026), Region (Karlsruhe) und Produkt (DHL Paket). Ob die `5` an Stelle 4 davon abhängt, zeigt erst eine Karte, die sich in einem dieser Punkte unterscheidet:
+Alle bisherigen Benachrichtigungen teilen Jahr (2026), Region (Karlsruhe) und Produkt (DHL Paket). Ob die `5` an Stelle 4 davon abhängt, zeigt erst eine Karte, die sich in einem dieser Punkte unterscheidet:
 
 1. Karte aus einer **anderen Stadt oder Region**
 2. Karte aus einem **anderen Jahr** (ab Januar 2027 oder eine aufgehobene ältere)
 3. Karte für einen **Brief oder ein Einschreiben** statt für ein Paket
-4. Karte, die **per Post nachgeschickt** wurde, und der Code aus einer **digitalen Zustellbenachrichtigung** — ob beide denselben Aufbau haben, ist ungeprüft
-5. Jedes **Kartenfoto mit lesbarem Strichcode** — der Strichcode ist bisher nur an K3 ausgelesen
+4. Der Code aus einer **digitalen Zustellbenachrichtigung** (E-Mail/App) — ob er denselben Aufbau hat, ist ungeprüft (der nachgeschickte Brief hat ihn, siehe K4/K5)
+5. Jedes **Kartenfoto mit lesbarem Strichcode** — ausgelesen bisher an K3, K4 und K5
 
 ## Neue Karte eintragen
 
@@ -113,7 +157,7 @@ Pro Karte werden gebraucht:
 | Strichcode | scharfes Foto der Karte |
 | alle Zeilen des Sendungsverlaufs | Screenshots von dhl.de, solange die Sendung dort noch abrufbar ist |
 
-Dann einen Eintrag in [`test_vectors.json`](test_vectors.json) ergänzen (Felder wie bei K1–K3, erklärt unter `felder`) und die Prüfungen laufen lassen:
+Dann einen Eintrag in [`test_vectors.json`](test_vectors.json) ergänzen (Felder wie bei K1–K5, erklärt unter `felder`) und die Prüfungen laufen lassen:
 
 ```bash
 python decode.py       # trifft der Rechner den Code?
