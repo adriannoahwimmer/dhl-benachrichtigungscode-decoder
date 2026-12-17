@@ -53,7 +53,7 @@ function code(sendungsnummer, zustellversuch):
 | K3 | `3385191368813766` | `…19136881376` | Fr, 2026-12-04 | Sa, 2026-12-05 | Filiale |
 | K4 | `3245376541408220` | `00340434637654140822` | Fr, 2026-11-20 | Sa, 2026-11-21 | Filiale (Brief) |
 | K5 | `3415376541563117` | `00340434637654156311` | Mo, 2026-12-07 | Di, 2026-12-08 | Filiale (Brief) |
-| K6 | `3495529620439674` | `152962043967` | Di, 2026-12-15 | Di, 2026-12-15 | Packstation (kein Aufdruck: berechnet, von der Packstation angenommen; siehe Einschränkung in DATENPUNKTE.md) |
+| K6 | `3491529620439676` | `152962043967` | Di, 2026-12-15 | Di, 2026-12-15 | Packstation (Karte, Stelle 4 = 1) |
 | K7 | `3516265018199714` | `00340434726501819971` | Do, 2026-12-17 | Do, 2026-12-17 | Packstation (kein Aufdruck: berechnet, mit Stelle 4 = 6 angenommen; Stelle 4 = 5 nicht) |
 
 Maschinenlesbar in [`test_vectors.json`](test_vectors.json), ausführlich mit Sendungsverlauf in [`DATENPUNKTE.md`](DATENPUNKTE.md). Referenzimplementierung in [`decode.py`](decode.py) (`python decode.py` rechnet alle Vektoren nach).

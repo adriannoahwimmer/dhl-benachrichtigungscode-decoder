@@ -93,7 +93,7 @@ Reale Karten, Personendaten entfernt (siehe [`test_vectors.json`](test_vectors.j
 | `3385 1913 6881 3766` | `… 1913 6881 376` | Fr, 04.12.2026 | Sa, 05.12.2026 (Filiale) |
 | `3245 3765 4140 8220` | `0034 0434 6376 5414 0822` | Fr, 20.11.2026 | Sa, 21.11.2026 (Filiale, Brief) |
 | `3415 3765 4156 3117` | `0034 0434 6376 5415 6311` | Mo, 07.12.2026 | Di, 08.12.2026 (Filiale, Brief) |
-| `3495 5296 2043 9674` | `1529 6204 3967` | Di, 15.12.2026 | Di, 15.12.2026 (Packstation, Code berechnet und angenommen) |
+| `3491 5296 2043 9676` | `1529 6204 3967` | Di, 15.12.2026 | Di, 15.12.2026 (Packstation, Karte, Stelle 4 = 1) |
 | `3516 2650 1819 9714` | `0034 0434 7265 0181 9971` | Do, 17.12.2026 | Do, 17.12.2026 (Packstation, Stelle 4 = 6, angenommen) |
 
 Was zu jeder Karte bekannt ist und was sie beweist, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md).

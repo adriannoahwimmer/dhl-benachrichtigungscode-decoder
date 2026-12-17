@@ -186,7 +186,8 @@
           "text": "Die Sendung wurde zugestellt."
         }
       ],
-      "benachrichtigung": "Karte"
+      "benachrichtigung": "Karte",
+      "absender": "Versandservice Ohngemach GmbH (aus Sendungsnummer-Familie vermutet, nicht geprüft)"
     },
     {
       "id": "K3",
@@ -354,7 +355,8 @@
           "zeit": "2026-12-03T11:19",
           "text": "Die Sendung wurde zugestellt."
         }
-      ]
+      ],
+      "absender": "Versandservice Ohngemach GmbH"
     },
     {
       "id": "K5",
@@ -432,11 +434,12 @@
           "zeit": "2026-12-10T16:30",
           "text": "Der Empfänger hat die Sendung in der Filiale abgeholt."
         }
-      ]
+      ],
+      "absender": "Versandservice Ohngemach GmbH"
     },
     {
       "id": "K6",
-      "code": "3495529620439674",
+      "code": "3491529620439676",
       "sendungsnummer": "152962043967",
       "zustellversuch": "2026-12-15",
       "zustellversuch_uhrzeit": "10:03",
@@ -446,8 +449,7 @@
       "abholort": "Packstation",
       "region": "Karlsruhe",
       "benachrichtigung": "keine",
-      "code_quelle": "Nicht von einer Karte: mit dem Algorithmus berechnet und an der Packstation als Strichcode vom Handybildschirm gescannt. Die Packstation hat geöffnet. Auf dem Bildschirm waren zwei Kandidaten sichtbar (3495529620439674 und 3491529620439676); vermutlich wurde der erste gelesen, sicher ist das nicht.",
-      "hinweis_dhl": "dhl.de: 'Zur Abholung dieser Sendung benötigen Sie die Post & DHL App.'",
+      "code_quelle": "Von der Karte abgelesen (Packstation 219, Zustellversuch 15.12. 10:02 Uhr, Abholung ab 15.12. 19:00). Der Strichcode vom Handybildschirm wurde an der Packstation angenommen, als der zweite von zwei Kandidaten gezeigt wurde (Stelle 4 = 1). Der erste Kandidat (Stelle 4 = 5) war in der Doku fälschlich als gescannt eingetragen.",
       "ausgang": "abgeholt am 15.12.2026 per Strichcode vom Handybildschirm",
       "quellen": [
         "DHL-Sendungsverlauf",
@@ -484,7 +486,9 @@
           "text": "Die Sendung liegt in der Packstation … zur Abholung bereit.",
           "ort": "Karlsruhe"
         }
-      ]
+      ],
+      "stelle4": 1,
+      "absender": "MMS E Commerce GmbH"
     },
     {
       "id": "K7",

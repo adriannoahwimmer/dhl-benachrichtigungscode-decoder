@@ -15,7 +15,7 @@ Stand: 17.12.2026 — fünf Benachrichtigungen (drei eingeworfene Karten, zwei p
 | K3 | `3385 1913 6881 3766` | Fr 04.12.2026, 15:01 | Sa 05.12.2026 | Filiale | 7 Werktage | 5 |
 | K4 | `3245 3765 4140 8220` | Fr 20.11.2026, 14:45 | Sa 21.11.2026 (Brief) | Filiale, Brief | 7 Werktage | 5 |
 | K5 | `3415 3765 4156 3117` | Mo 07.12.2026, 10:37 | Di 08.12.2026 (Brief) | Filiale, Brief | 7 Werktage | 5 |
-| K6 | `3495 5296 2043 9674` (berechnet) | Di 15.12.2026, 10:03 | Di 15.12.2026 | Packstation, ohne Karte | – | 5 (vermutlich) |
+| K6 | `3491 5296 2043 9676` (Karte) | Di 15.12.2026, 10:02 | Di 15.12.2026 | Packstation, Karte | – | **1** |
 | K7 | `3516 2650 1819 9714` (berechnet) | Do 17.12.2026, 11:00 | Do 17.12.2026 | Packstation, ohne Karte | – | **6** |
 
 Die fünf Benachrichtigungen unterscheiden sich im Wochentag des Zustellversuchs (Sa, Sa, Fr, Fr, Mo), im Wochentag des ersten Abholtags (Sa, Mo, Sa, Sa, Di), im Abholort, in der Lagerfrist, in der Uhrzeit und in der Form (Karte oder Brief). Stelle 4 ist trotzdem immer `5`.
@@ -29,7 +29,7 @@ Die fünf Benachrichtigungen unterscheiden sich im Wochentag des Zustellversuchs
 | Stellen 1–3 = Tag des Jahres des **Zustellversuchs** | K2: Versuch Tag 304, abholbereit Tag 306 → Code `304`. K3: Versuch Tag 338, abholbereit Tag 339 → Code `338`. K4 (`324`) und K5 (`341`) ebenso. | belegt |
 | Stelle 4 = Wochentag des Zustellversuchs | K3, K4: Freitag wäre 4, K5: Montag wäre 0 (Mo=0), alle zeigen 5 | **widerlegt** |
 | Stelle 4 = Wochentag des ersten Abholtags | K2: Montag wäre 0, K5: Dienstag wäre 1 (Mo=0), beide zeigen 5 | **widerlegt** |
-| Stelle 4 = feste Kennziffer `5` | K1–K6 gleich 5, K7 nicht | **widerlegt** durch K7 (Stelle 4 = 6, angenommen). Ob die Ziffer von Absender, Region, Jahr oder Produkt abhängt, ist offen. |
+| Stelle 4 = feste Kennziffer `5` | K1–K5 gleich 5, K6 = 1, K7 = 6 | **widerlegt** durch K7 (Stelle 4 = 6, angenommen). Ob die Ziffer von Absender, Region, Jahr oder Produkt abhängt, ist offen. |
 | Strichcode auf der Karte = Interleaved 2 of 5 mit genau den 16 Ziffern des Codes | K3, K4, K5 (aus den Fotos ausgelesen) | belegt an einer Karte und zwei Briefen |
 | Der nachgeschickte Brief trägt denselben Code wie eine eingeworfene Karte | K4, K5: gleicher Aufbau, gleiche Prüfziffer, gleicher Strichcode-Typ | belegt |
 
@@ -120,21 +120,21 @@ Die fünf Benachrichtigungen unterscheiden sich im Wochentag des Zustellversuchs
 - **Strichcode:** ITF, Inhalt `3415376541563117` — exakt der aufgedruckte Code.
 - **Beobachtung:** Erste Benachrichtigung mit Zustellversuch an einem **Montag** und erstem Abholtag an einem **Dienstag** — Stelle 4 ist trotzdem `5`. Wieder liegt die Uhrzeit im Brief (10:38) eine Minute nach der Verlaufszeile (10:37).
 
-## K6 — Dienstag, Packstation, ohne Karte, Code selbst berechnet
+## K6 — Dienstag, Packstation, Karte, Stelle 4 = 1
 
-- **Code:** `3495 5296 2043 9674` (berechnet), Sendungsnummer `152962043967` — die erste **12-stellige** Nummer (Absender MMS E-Commerce)
-- **Form:** Keine Karte, kein Brief. dhl.de meldet: „Zur Abholung dieser Sendung benötigen Sie die Post & DHL App."
+- **Code:** `3491 5296 2043 9676`, Sendungsnummer `152962043967` (12-stellig), Absender MMS E Commerce GmbH
+- **Karte:** Packstation 219, „Eine persönliche Zustellung war am 15.12. um 10:02 Uhr leider nicht möglich“, „Abholung innerhalb von 9 Tagen“, „Ab Di. 15.12. 19:00 Uhr“, Sendungsinfo „76.16.060.RE“. Der Aufdruck lautet `3491 5296 2043 9676`.
 - **Sendungsverlauf (dhl.de):**
 
   | Zeitpunkt | Eintrag |
   |---|---|
   | Di 15.12., 08:59 | In das Zustellfahrzeug geladen |
-  | Di 15.12., 10:03 | „Die Sendung konnte nicht zugestellt werden und wird in eine Packstation gebracht." |
+  | Di 15.12., 10:03 | „Die Sendung konnte nicht zugestellt werden und wird in eine Packstation gebracht.“ |
   | Di 15.12., 11:16 | Liegt in der Packstation zur Abholung bereit |
 
-- **Abholung:** Code mit dem Algorithmus berechnet (Tag 349, `5`, letzte 11 Ziffern `52962043967`) und als Strichcode vom Handybildschirm an der Packstation gescannt — **die Packstation hat geöffnet**. Der Strichcode aus der damaligen Rechner-Version (klein, 1,4-px-Module, 55 px hoch) wurde vorher nicht gelesen; eine große, scharfe Darstellung desselben Codes schon. Der Rechner zeigt seither die große Version.
-- **Einschränkung:** Auf dem Bildschirm waren zwei Kandidaten zu sehen: `3495 5296 2043 9674` (Regel) und `3491 5296 2043 9676` (ganze 12-stellige Nummer). Vermutlich wurde der erste gelesen. Dafür spricht, dass `3491…` keiner bisherigen Karte entspricht; belegt ist es nicht.
-- **Beobachtung:** Erster Beleg, dass ein Scanner den Strichcode vom Bildschirm annimmt, dass die Regel „letzte 11 Ziffern" auch für 12-stellige Nummern gilt und dass der Code auch bei „Abholung nur per App" funktioniert — jeweils unter der Einschränkung oben. Weil der Code berechnet und nicht abgelesen ist, belegt K6 die `5` an Stelle 4 nur, wenn Kandidat 1 gescannt wurde.
+- **Abholung:** Auf dem Bildschirm waren zwei Kandidaten zu sehen. Angenommen wurde der zweite, Stelle 4 = 1. Das stimmt mit dem Kartenaufdruck überein.
+- **Korrektur:** Bisher stand hier `3495 5296 2043 9674` (Stelle 4 = 5, „vermutlich“). Das war falsch. Die Angabe stützte sich auf eine Erinnerung an den ersten Kandidaten, die nicht geprüft war.
+- **Hinweis:** Dieselbe Sendung taucht im Chat zeitweise als „K8“ auf. Das ist K6.
 
 ## K7 — Donnerstag, Packstation, ohne Karte, Stelle 4 = 6
 
@@ -152,9 +152,15 @@ Die fünf Benachrichtigungen unterscheiden sich im Wochentag des Zustellversuchs
 - **Mögliche Gründe, ungeprüft:** (a) Die Ziffer hängt vom Absender ab (K7 MCC/YIBO, K1–K6 Ohngemach bzw. MMS). (b) Sie hängt von Region, Jahr oder Produkt ab. (c) Die Packstation prüft Stelle 4 anders als erwartet. Ein Gegentest mit mehr Sendungen würde das klären.
 - **Einschränkung:** Der Sendungsverlauf ist nur teilweise erfasst (Anzeige auf Englisch, übersetzt), die Zeilen davor fehlen.
 
-## K6 — Korrektur der Einschränkung
+## Absender der Datenpunkte
 
-Bei K6 war „vermutlich Kandidat 1 (Stelle 4 = 5)“ gescannt. Nach K7 ist das nicht mehr sicher, weil dort Stelle 4 = 5 erst gescheitert ist. Die Angabe „5 (vermutlich)“ bleibt, ist aber schwächer belegt.
+| Datenpunkt | Absender | Stelle 4 | Quelle |
+|---|---|---|---|
+| K2 | Versandservice Ohngemach (vermutet) | 5 | Sendungsnummer-Familie, nicht geprüft |
+| K4 | Versandservice Ohngemach | 5 | Brief |
+| K5 | Versandservice Ohngemach | 5 | Brief |
+| K6 | MMS E Commerce | 1 | Karte |
+| K7 | MCC/YIBO | 6 | Screenshot dhl.de |
 
 ## Nebenbefund: Nummernkreis
 
