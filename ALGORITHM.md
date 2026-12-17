@@ -38,7 +38,7 @@ function pruefziffer(body15):
 
 function code(sendungsnummer, zustellversuch):
     DDD = tag_des_jahres(zustellversuch)   # 3-stellig, führende Nullen
-    K   = 5                                # bisher bei allen Karten 5
+    K   = 5                                # bei K1–K6 immer 5; bei K7 6 (Ursache offen)
     S   = sendungsnummer[-11:]             # letzte 11 Ziffern
     body = DDD + K + S                      # 15 Stellen
     return body + pruefziffer(body)        # 16 Stellen
@@ -54,6 +54,7 @@ function code(sendungsnummer, zustellversuch):
 | K4 | `3245376541408220` | `00340434637654140822` | Fr, 2026-11-20 | Sa, 2026-11-21 | Filiale (Brief) |
 | K5 | `3415376541563117` | `00340434637654156311` | Mo, 2026-12-07 | Di, 2026-12-08 | Filiale (Brief) |
 | K6 | `3495529620439674` | `152962043967` | Di, 2026-12-15 | Di, 2026-12-15 | Packstation (kein Aufdruck: berechnet, von der Packstation angenommen; siehe Einschränkung in DATENPUNKTE.md) |
+| K7 | `3516265018199714` | `00340434726501819971` | Do, 2026-12-17 | Do, 2026-12-17 | Packstation (kein Aufdruck: berechnet, mit Stelle 4 = 6 angenommen; Stelle 4 = 5 nicht) |
 
 Maschinenlesbar in [`test_vectors.json`](test_vectors.json), ausführlich mit Sendungsverlauf in [`DATENPUNKTE.md`](DATENPUNKTE.md). Referenzimplementierung in [`decode.py`](decode.py) (`python decode.py` rechnet alle Vektoren nach).
 
@@ -62,7 +63,7 @@ Maschinenlesbar in [`test_vectors.json`](test_vectors.json), ausführlich mit Se
 - **Belegt (5 von 5 Karten):** Felder 5–15 und 16.
 - **Belegt:** Der per Post verschickte Benachrichtigungsbrief (K4, K5) trägt denselben Code mit demselben Aufbau wie die eingeworfene gelbe Karte (K1–K3).
 - **Belegt:** Feld 1–3 ist der Tag des **Zustellversuchs**, nicht der erste Abholtag. K2: Versuch Tag 304, abholbereit Tag 306 → Code beginnt mit `304`. K3: Versuch Tag 338, abholbereit Tag 339 → Code beginnt mit `338`. K4 und K5 bestätigen das (Versuch Tag 324 bzw. 341, Abholung laut Brief einen Tag später).
-- **Weitgehend geklärt:** Feld 4 ist eine feste `5` und kein Wochentag.
+- **Nicht mehr geklärt:** Feld 4 war bei K1–K6 immer `5`. Bei K7 ist eine Packstation mit `6` (und nicht mit `5`) durchgekommen. Feld 4 ist also keine feste Konstante. Sie ist kein Wochentag, aber ihr Wert ist offen.
 
 ### Was über Stelle 4 bekannt ist
 

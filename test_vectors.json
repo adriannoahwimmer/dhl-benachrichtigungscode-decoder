@@ -11,7 +11,8 @@
     "sendungsverlauf": "Zeilen des 'Detaillierten Sendungsverlaufs' auf dhl.de, älteste zuerst; Adressen durch … ersetzt; zeit in Ortszeit",
     "sendungsverlauf_vollstaendig": "false = spätere Zeilen wurden nicht erfasst",
     "benachrichtigung": "Form der Benachrichtigung: 'Karte' (gelbe Karte, vom Zusteller eingeworfen) oder 'Brief' (A4-Anschreiben, 1-2 Werktage später per Post) oder 'keine' (Code selbst berechnet)",
-    "zustellversuch_uhrzeit": "Uhrzeit der Verlaufszeile 'konnte nicht zugestellt werden'; weicht der Aufdruck ab, steht er unter karte.zustellversuch"
+    "zustellversuch_uhrzeit": "Uhrzeit der Verlaufszeile 'konnte nicht zugestellt werden'; weicht der Aufdruck ab, steht er unter karte.zustellversuch",
+    "stelle4": "Stelle 4 des Codes. Fehlt das Feld, gilt 5. Ausnahme: K7 mit 6 wurde an der Packstation angenommen, Nr. 1 mit 5 nicht."
   },
   "vektoren": [
     {
@@ -481,6 +482,42 @@
         {
           "zeit": "2026-12-15T11:16",
           "text": "Die Sendung liegt in der Packstation … zur Abholung bereit.",
+          "ort": "Karlsruhe"
+        }
+      ]
+    },
+    {
+      "id": "K7",
+      "code": "3516265018199714",
+      "sendungsnummer": "00340434726501819971",
+      "stelle4": 6,
+      "zustellversuch": "2026-12-17",
+      "zustellversuch_uhrzeit": "11:00",
+      "wochentag_zustellversuch": "Donnerstag",
+      "abholung_ab": "2026-12-17",
+      "abholung_ab_quelle": "dhl.de: abholbereit in Packstation 219 um 11:04",
+      "abholort": "Packstation",
+      "region": "Karlsruhe",
+      "benachrichtigung": "keine",
+      "absender": "MCC/YIBO",
+      "code_quelle": "Nicht von einer Karte: mit dem Algorithmus berechnet, Stelle 4 = 6 (Variante aus einer Liste von zehn Kandidaten). Als Strichcode vom Handybildschirm an der Packstation angenommen. Dieselbe Sendung scheiterte vorher mit Stelle 4 = 5 (3515265018199717).",
+      "hinweis_dhl": "dhl.de (Anzeige auf Englisch, hier übersetzt): 'Zur Abholung dieser Sendung benötigen Sie die Post & DHL App.' Die Zustellung wird per Brief mit den Abholdaten angekündigt.",
+      "ausgang": "per Strichcode mit Stelle 4 = 6 an der Packstation abgeholt (Stand 17.12.2026, 22:56)",
+      "quellen": [
+        "DHL-Sendungsverlauf (Screenshot, Anzeige auf Englisch, übersetzt)",
+        "Abholversuch an der Packstation"
+      ],
+      "karte": null,
+      "strichcode": null,
+      "sendungsverlauf_vollstaendig": false,
+      "sendungsverlauf": [
+        {
+          "zeit": "2026-12-17T11:00",
+          "text": "Die Sendung konnte nicht zugestellt werden und wird in eine Packstation gebracht. Sie erhalten die Abholinformationen in 1-2 Werktagen per Brief."
+        },
+        {
+          "zeit": "2026-12-17T11:04",
+          "text": "Die Sendung liegt in der Packstation 219 zur Abholung bereit.",
           "ort": "Karlsruhe"
         }
       ]

@@ -61,7 +61,7 @@ Der Rechner kann den Tag des Zustellversuchs auch selbst abfragen, sodass nur no
 | 5–15 | die letzten 11 Ziffern der Sendungsnummer | `81789705345` |
 | 16 | Prüfziffer (GS1-/mod-10) | `1` |
 
-> **Stelle 4 ist kein Wochentag.** Diese frühere Deutung passte nur, weil die ersten Karten von einem Samstag stammten (Mo=0 → Sa=5). Inzwischen gibt es Karten mit Zustellversuch am **Freitag** und am **Montag** und mit erstem Abholtag am **Montag** und am **Dienstag** — alle tragen ebenfalls `5`. Offen ist nur noch, ob die `5` auch außerhalb von Karlsruhe, 2026 und DHL-Paketen gilt. Details in [`DATENPUNKTE.md`](DATENPUNKTE.md).
+> **Stelle 4 ist kein Wochentag.** Diese frühere Deutung passte nur, weil die ersten Karten von einem Samstag stammten (Mo=0 → Sa=5). Inzwischen gibt es Karten mit Zustellversuch am **Freitag** und am **Montag** und mit erstem Abholtag am **Montag** und am **Dienstag** — alle tragen ebenfalls `5`. Offen ist nur noch, ob die `5` auch außerhalb von Karlsruhe, 2026 und DHL-Paketen gilt. Bei K7 hat eine Packstation mit Stelle 4 = `6` den Code angenommen, mit `5` nicht. Die `5` ist damit keine feste Konstante. Details in [`DATENPUNKTE.md`](DATENPUNKTE.md).
 
 ### Prüfziffer-Algorithmus
 
@@ -94,6 +94,7 @@ Reale Karten, Personendaten entfernt (siehe [`test_vectors.json`](test_vectors.j
 | `3245 3765 4140 8220` | `0034 0434 6376 5414 0822` | Fr, 20.11.2026 | Sa, 21.11.2026 (Filiale, Brief) |
 | `3415 3765 4156 3117` | `0034 0434 6376 5415 6311` | Mo, 07.12.2026 | Di, 08.12.2026 (Filiale, Brief) |
 | `3495 5296 2043 9674` | `1529 6204 3967` | Di, 15.12.2026 | Di, 15.12.2026 (Packstation, Code berechnet und angenommen) |
+| `3516 2650 1819 9714` | `0034 0434 7265 0181 9971` | Do, 17.12.2026 | Do, 17.12.2026 (Packstation, Stelle 4 = 6, angenommen) |
 
 Was zu jeder Karte bekannt ist und was sie beweist, steht in [`DATENPUNKTE.md`](DATENPUNKTE.md).
 

@@ -73,7 +73,7 @@ def selftest() -> bool:
     for v in load_vectors():
         trk = v.get("sendungsnummer") or v["sendungsnummer_letzte_11"]
         day = dt.date.fromisoformat(v["zustellversuch"])
-        got = generate(trk, day)
+        got = generate(trk, day, v.get("stelle4", STELLE4_DEFAULT))
         hit = got == v["code"] and decode(v["code"])["pruefziffer_ok"]
         ok &= hit
         print(f"  {'ok  ' if hit else 'FAIL'} {v['code']}  Zustellversuch {day:%d.%m.%Y} "
